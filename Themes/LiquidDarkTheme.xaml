@@ -1,0 +1,104 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- APPLE LIQUID DARK (Opaque Base for 100% RGB ClearType + Smoked Optical Glass) -->
+    <SolidColorBrush x:Key="WindowBgBrush" Color="#FF090C13"/>
+    <SolidColorBrush x:Key="TitleBarBgBrush" Color="#00000000"/>
+    <SolidColorBrush x:Key="FloatingDockBgBrush" Color="#88161E2E"/>
+    <SolidColorBrush x:Key="SurfaceBgBrush" Color="#F2121826"/>
+    <SolidColorBrush x:Key="SurfaceSubtleBrush" Color="#66192236"/>
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#8C24324E"/>
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#30FFFFFF"/>
+    <SolidColorBrush x:Key="CardBorderHoverBrush" Color="#60FFFFFF"/>
+    <SolidColorBrush x:Key="DividerBrush" Color="#22FFFFFF"/>
+
+    <LinearGradientBrush x:Key="CardBgBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#8C182133" Offset="0"/>
+        <GradientStop Color="#68101726" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="CardSelectedBgBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#B023304A" Offset="0"/>
+        <GradientStop Color="#88182238" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Elastic Sliding Optical Glass Droplet Pill -->
+    <LinearGradientBrush x:Key="DropletFillBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#4CFFFFFF" Offset="0.0"/>
+        <GradientStop Color="#1CFFFFFF" Offset="0.5"/>
+        <GradientStop Color="#30FFFFFF" Offset="1.0"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="DropletRimBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#B8FFFFFF" Offset="0.0"/>
+        <GradientStop Color="#2CFFFFFF" Offset="0.48"/>
+        <GradientStop Color="#74FFFFFF" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- Specular Optical Glass Rim & Top Sheen -->
+    <LinearGradientBrush x:Key="GlassRimBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#5CFFFFFF" Offset="0.0"/>
+        <GradientStop Color="#16FFFFFF" Offset="0.48"/>
+        <GradientStop Color="#32FFFFFF" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassActiveRimBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#CCFFFFFF" Offset="0.0"/>
+        <GradientStop Color="#7738BDF8" Offset="0.52"/>
+        <GradientStop Color="#99FFFFFF" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassTopSheenBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#00FFFFFF" Offset="0.0"/>
+        <GradientStop Color="#78FFFFFF" Offset="0.35"/>
+        <GradientStop Color="#28FFFFFF" Offset="0.70"/>
+        <GradientStop Color="#00FFFFFF" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- Live Cursor-Tracking Optical Specular Spotlight -->
+    <RadialGradientBrush x:Key="CursorLensBrush">
+        <GradientStop Color="#1EFFFFFF" Offset="0.0"/>
+        <GradientStop Color="#0B38BDF8" Offset="0.45"/>
+        <GradientStop Color="#00FFFFFF" Offset="1.0"/>
+    </RadialGradientBrush>
+
+    <!-- Calm Apple Breathing Mesh Orbs -->
+    <RadialGradientBrush x:Key="AuroraOrb1Brush">
+        <GradientStop Color="#3A0A84FF" Offset="0.0"/>
+        <GradientStop Color="#1438BDF8" Offset="0.5"/>
+        <GradientStop Color="#000A84FF" Offset="1.0"/>
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="AuroraOrb2Brush">
+        <GradientStop Color="#325856D6" Offset="0.0"/>
+        <GradientStop Color="#12A78BFA" Offset="0.5"/>
+        <GradientStop Color="#005856D6" Offset="1.0"/>
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="AuroraOrb3Brush">
+        <GradientStop Color="#28FF693C" Offset="0.0"/>
+        <GradientStop Color="#0E32ADE6" Offset="0.5"/>
+        <GradientStop Color="#00FF693C" Offset="1.0"/>
+    </RadialGradientBrush>
+
+    <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#0A84FF" Offset="0"/>
+        <GradientStop Color="#389EFF" Offset="1"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="AccentPrimaryBrush" Color="#2997FF"/>
+    <SolidColorBrush x:Key="AccentSecondaryBrush" Color="#64D2FF"/>
+    <SolidColorBrush x:Key="AccentGreenBrush" Color="#30D158"/>
+    <SolidColorBrush x:Key="BadgeBgBrush" Color="#282997FF"/>
+    <SolidColorBrush x:Key="BadgeBorderBrush" Color="#552997FF"/>
+    <SolidColorBrush x:Key="InfoBannerBgBrush" Color="#50122038"/>
+    <SolidColorBrush x:Key="InfoBannerBorderBrush" Color="#4464D2FF"/>
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F5F7FA"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#D2DCEB"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#8E9EB8"/>
+
+    <SolidColorBrush x:Key="ToggleTrackOffBrush" Color="#581D2940"/>
+    <SolidColorBrush x:Key="ToggleKnobOffBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SliderTrackBgBrush" Color="#521B263C"/>
+    <SolidColorBrush x:Key="InputBgBrush" Color="#72101726"/>
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#667A93BD"/>
+    <SolidColorBrush x:Key="SpectrumBoxBgBrush" Color="#D0060910"/>
+</ResourceDictionary>

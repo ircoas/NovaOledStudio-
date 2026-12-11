@@ -1,0 +1,59 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- CLASSIC DARK STUDIO THEME -->
+    <SolidColorBrush x:Key="WindowBgBrush" Color="#080B12"/>
+    <SolidColorBrush x:Key="TitleBarBgBrush" Color="#0A0E17"/>
+    <SolidColorBrush x:Key="FloatingDockBgBrush" Color="#111726"/>
+    <SolidColorBrush x:Key="SurfaceBgBrush" Color="#121827"/>
+    <SolidColorBrush x:Key="SurfaceSubtleBrush" Color="#161E30"/>
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#1D2840"/>
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#1F2B42"/>
+    <SolidColorBrush x:Key="CardBorderHoverBrush" Color="#374B73"/>
+    <SolidColorBrush x:Key="DividerBrush" Color="#182236"/>
+
+    <LinearGradientBrush x:Key="CardBgBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#131A2A" Offset="0"/>
+        <GradientStop Color="#0E1421" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="CardSelectedBgBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#1B253B" Offset="0"/>
+        <GradientStop Color="#141C2E" Offset="1"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="GlassRimBrush" Color="#24324D"/>
+    <SolidColorBrush x:Key="GlassActiveRimBrush" Color="#FF5A1F"/>
+    <SolidColorBrush x:Key="GlassTopSheenBrush" Color="#00FFFFFF"/>
+    <SolidColorBrush x:Key="DropletFillBrush" Color="#1F2C45"/>
+    <SolidColorBrush x:Key="DropletRimBrush" Color="#3B4F78"/>
+    <SolidColorBrush x:Key="CursorLensBrush" Color="#00000000"/>
+
+    <SolidColorBrush x:Key="AuroraOrb1Brush" Color="#00000000"/>
+    <SolidColorBrush x:Key="AuroraOrb2Brush" Color="#00000000"/>
+    <SolidColorBrush x:Key="AuroraOrb3Brush" Color="#00000000"/>
+
+    <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#FF511A" Offset="0"/>
+        <GradientStop Color="#FF7847" Offset="1"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="AccentPrimaryBrush" Color="#FF5A1F"/>
+    <SolidColorBrush x:Key="AccentSecondaryBrush" Color="#00E5FF"/>
+    <SolidColorBrush x:Key="AccentGreenBrush" Color="#10B981"/>
+    <SolidColorBrush x:Key="BadgeBgBrush" Color="#192338"/>
+    <SolidColorBrush x:Key="BadgeBorderBrush" Color="#2C3E61"/>
+    <SolidColorBrush x:Key="InfoBannerBgBrush" Color="#111C2D"/>
+    <SolidColorBrush x:Key="InfoBannerBorderBrush" Color="#213554"/>
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F8FAFC"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#CBD5E1"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#7F90AD"/>
+
+    <SolidColorBrush x:Key="ToggleTrackOffBrush" Color="#1B2538"/>
+    <SolidColorBrush x:Key="ToggleKnobOffBrush" Color="#8899B5"/>
+    <SolidColorBrush x:Key="SliderTrackBgBrush" Color="#1A2438"/>
+    <SolidColorBrush x:Key="InputBgBrush" Color="#131B2C"/>
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#2A3957"/>
+    <SolidColorBrush x:Key="SpectrumBoxBgBrush" Color="#080B12"/>
+</ResourceDictionary>
