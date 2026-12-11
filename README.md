@@ -1,23 +1,20 @@
-<img width="2557" height="1437" alt="Screenshot 2026-12-11 220404" src="https://github.com/user-attachments/assets/770362eb-44e9-4ba2-b75c-647a6540e68e" />
-<img width="2557" height="1437" alt="Screenshot 2026-12-11 220212" src="https://github.com/user-attachments/assets/c73d32b9-1a67-41e6-8711-2a6aad5fcd83" />
-<img width="2555" height="1437" alt="Screenshot 2026-12-11 220202" src="https://github.com/user-attachments/assets/ad733a26-36c9-4af1-8c58-eeabe04e1d15" />
-<img width="2557" height="1437" alt="Screenshot 2026-12-11 220051" src="https://github.com/user-attachments/assets/05714e6d-4408-4376-a2d5-847b00e16907" />
-<img width="2557" height="1437" alt="Screenshot 2026-12-11 220035" src="https://github.com/user-attachments/assets/22fc4569-1ada-40b5-9dfc-e981a3c43c92" />
+
 # Nova OLED Studio
 
 **Modern, open-source, burn-in-safe custom OLED controller for SteelSeries Arctis Nova Pro (Wired GameDAC Gen 2 & Wireless Base Station).**
 
 > 🇹🇷 **Türkçe açıklama aşağıdadır** / **English description below**
 
----
+<img width="2557" height="1437" alt="Screenshot 2026-12-11 220404" src="https://github.com/user-attachments/assets/770362eb-44e9-4ba2-b75c-647a6540e68e" />
+<img width="2557" height="1437" alt="Screenshot 2026-12-11 220212" src="https://github.com/user-attachments/assets/c73d32b9-1a67-41e6-8711-2a6aad5fcd83" />
+<img width="2555" height="1437" alt="Screenshot 2026-12-11 220202" src="https://github.com/user-attachments/assets/ad733a26-36c9-4af1-8c58-eeabe04e1d15" />
+<img width="2557" height="1437" alt="Screenshot 2026-12-11 220051" src="https://github.com/user-attachments/assets/05714e6d-4408-4376-a2d5-847b00e16907" />
+<img width="2557" height="1437" alt="Screenshot 2026-12-11 220035" src="https://github.com/user-attachments/assets/22fc4569-1ada-40b5-9dfc-e981a3c43c92" />
 
 ## English
 
 ### What is Nova OLED Studio?
 **Nova OLED Studio** is a lightweight, 100% open-source Windows desktop application that unlocks the 128×64 monochrome OLED screen on your **SteelSeries Arctis Nova Pro (GameDAC Gen 2 Wired & Wireless Base Station)** directly over USB HID — without needing SteelSeries GG / Engine running in the background and **without modifying firmware**.
-
-![Main Interface Screenshot](docs/screenshot-main.png)
-*(Replace with your own screenshot after uploading to GitHub)*
 
 ### Key Features
 - **Zero-Lag Liquid Glass UI (Light & Dark + Classic Themes):** Smooth 144Hz-friendly WPF interface with animated liquid-droplet navigation, spring micro-interactions, crisp ClearType typography, and 4 switchable themes (`Liquid Koyu`, `Liquid Açık`, `Klasik Koyu`, `Klasik Açık`).
