@@ -1,3 +1,8 @@
+<img width="2557" height="1437" alt="Screenshot 2026-12-11 220404" src="https://github.com/user-attachments/assets/770362eb-44e9-4ba2-b75c-647a6540e68e" />
+<img width="2557" height="1437" alt="Screenshot 2026-12-11 220212" src="https://github.com/user-attachments/assets/c73d32b9-1a67-41e6-8711-2a6aad5fcd83" />
+<img width="2555" height="1437" alt="Screenshot 2026-12-11 220202" src="https://github.com/user-attachments/assets/ad733a26-36c9-4af1-8c58-eeabe04e1d15" />
+<img width="2557" height="1437" alt="Screenshot 2026-12-11 220051" src="https://github.com/user-attachments/assets/05714e6d-4408-4376-a2d5-847b00e16907" />
+<img width="2557" height="1437" alt="Screenshot 2026-12-11 220035" src="https://github.com/user-attachments/assets/22fc4569-1ada-40b5-9dfc-e981a3c43c92" />
 # Nova OLED Studio
 
 **Modern, open-source, burn-in-safe custom OLED controller for SteelSeries Arctis Nova Pro (Wired GameDAC Gen 2 & Wireless Base Station).**
