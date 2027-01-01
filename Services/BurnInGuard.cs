@@ -53,7 +53,7 @@ public sealed class BurnInGuard : IDisposable
         if (settings.BlankOnSessionLock && _isSessionLocked)
         {
             _continuousActiveStartUtc = now;
-            reason = "Windows Kilitli (OLED Koruma Uykusu)";
+            reason = "Windows Locked (OLED Protection Sleep)";
             return true;
         }
 
@@ -63,7 +63,7 @@ public sealed class BurnInGuard : IDisposable
             if (idle >= TimeSpan.FromMinutes(settings.IdleBlankMinutes))
             {
                 _continuousActiveStartUtc = now;
-                reason = $"PC Boşta ({(int)idle.TotalMinutes} dk — OLED Uyku)";
+                reason = $"PC Idle ({(int)idle.TotalMinutes} min — OLED Sleep)";
                 return true;
             }
         }
@@ -72,7 +72,7 @@ public sealed class BurnInGuard : IDisposable
         {
             if (now < _restUntilUtc)
             {
-                reason = "Periyodik OLED Piksel Dinlendirme (5 sn)";
+                reason = "Periodic OLED Pixel Rest (5s)";
                 return true;
             }
 
@@ -80,7 +80,7 @@ public sealed class BurnInGuard : IDisposable
             {
                 _restUntilUtc = now.AddSeconds(5);
                 _continuousActiveStartUtc = _restUntilUtc;
-                reason = "Periyodik OLED Piksel Dinlendirme (5 sn)";
+                reason = "Periodic OLED Pixel Rest (5s)";
                 return true;
             }
         }

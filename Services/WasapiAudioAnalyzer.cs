@@ -32,7 +32,7 @@ public sealed class WasapiAudioAnalyzer : IDisposable
     /// "Auto" (default) automatically locks onto active Sonar / Arctis Nova Pro endpoint with audio, or specific endpoint ID.
     /// </summary>
     public string PreferredEndpointId { get; set; } = "Auto";
-    public string ActiveEndpointName { get; private set; } = "Ses Çıkışı Aranıyor...";
+    public string ActiveEndpointName { get; private set; } = "Searching for Audio Output...";
     public float MasterPeak => _masterPeak;
     public bool IsAudioPlaying => _masterPeak > 0.005f;
 
@@ -117,7 +117,7 @@ public sealed class WasapiAudioAnalyzer : IDisposable
                 var selected = SelectBestEndpoint(enumerator, PreferredEndpointId);
                 if (selected.Device is null)
                 {
-                    ActiveEndpointName = "Ses Çıkışı Bulunamadı";
+                    ActiveEndpointName = "No Audio Output Found";
                     Thread.Sleep(1500);
                     continue;
                 }
@@ -492,7 +492,7 @@ public sealed class WasapiAudioAnalyzer : IDisposable
         {
             ReleaseCom(store);
         }
-        return "Ses Çıkışı";
+        return "Audio Output";
     }
 
     private static float ReadDevicePeak(IMMDevice dev)

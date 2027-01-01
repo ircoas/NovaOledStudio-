@@ -68,7 +68,7 @@ public partial class MainWindow : Window
     private volatile int _queuedBrightness = -1;
     private volatile int _queuedSpecialCmd; // 1 = Blank, 2 = ReturnToStockUi
     private volatile bool _usbConnected;
-    private volatile string _usbDeviceName = "Arctis Nova Pro Aranıyor...";
+    private volatile string _usbDeviceName = "Searching for Arctis Nova Pro...";
     private volatile bool _usbWorkerStop;
 
     private readonly DispatcherTimer _renderTimer;
@@ -329,7 +329,7 @@ public partial class MainWindow : Window
             bool isLight = style is AppThemeStyle.LiquidLight or AppThemeStyle.ClassicLight;
 
             if (ThemeToggleText is not null)
-                ThemeToggleText.Text = isLight ? "Koyu Görünüm" : "Açık Görünüm";
+                ThemeToggleText.Text = isLight ? "Dark Mode" : "Light Mode";
 
             if (ThemeToggleIcon is not null &&
                 TryFindResource(isLight ? "IconMoon" : "IconSun") is Media.Geometry geo)
@@ -519,17 +519,17 @@ public partial class MainWindow : Window
     private WinForms.NotifyIcon CreateSystemTrayIcon()
     {
         var menu = new WinForms.ContextMenuStrip();
-        menu.Items.Add("Nova OLED Studio'yu Aç", null, (_, _) => Dispatcher.Invoke(BringToFrontFromTray));
+        menu.Items.Add("Open Nova OLED Studio", null, (_, _) => Dispatcher.Invoke(BringToFrontFromTray));
         menu.Items.Add(new WinForms.ToolStripSeparator());
-        menu.Items.Add("Akıllı Otomatik Mod", null, (_, _) => Dispatcher.Invoke(() => SwitchDisplayMode(OledDisplayMode.SmartAuto)));
-        menu.Items.Add("Canlı Ses Visualizer", null, (_, _) => Dispatcher.Invoke(() => SwitchDisplayMode(OledDisplayMode.AudioVisualizer)));
-        menu.Items.Add("Dev Donanım Monitörü", null, (_, _) => Dispatcher.Invoke(() => SwitchDisplayMode(OledDisplayMode.HardwareMonitor)));
-        menu.Items.Add("Alfa Romeo 147 Şablonu", null, (_, _) => Dispatcher.Invoke(() => ActivateBuiltInGalleryPreset("AlfaRomeo")));
+        menu.Items.Add("Smart Auto Mode", null, (_, _) => Dispatcher.Invoke(() => SwitchDisplayMode(OledDisplayMode.SmartAuto)));
+        menu.Items.Add("Live Audio Visualizer", null, (_, _) => Dispatcher.Invoke(() => SwitchDisplayMode(OledDisplayMode.AudioVisualizer)));
+        menu.Items.Add("Hardware Monitor", null, (_, _) => Dispatcher.Invoke(() => SwitchDisplayMode(OledDisplayMode.HardwareMonitor)));
+        menu.Items.Add("Alfa Romeo 147 Preset", null, (_, _) => Dispatcher.Invoke(() => ActivateBuiltInGalleryPreset("AlfaRomeo")));
         menu.Items.Add(new WinForms.ToolStripSeparator());
-        menu.Items.Add("Ekranı Tamamen Karart", null, (_, _) => Dispatcher.Invoke(() => OnBlankNowClick(this, new RoutedEventArgs())));
-        menu.Items.Add("Orijinal GameDAC Menüsü", null, (_, _) => Dispatcher.Invoke(() => OnReturnStockUiClick(this, new RoutedEventArgs())));
+        menu.Items.Add("Blank Screen Completely", null, (_, _) => Dispatcher.Invoke(() => OnBlankNowClick(this, new RoutedEventArgs())));
+        menu.Items.Add("Original GameDAC Menu", null, (_, _) => Dispatcher.Invoke(() => OnReturnStockUiClick(this, new RoutedEventArgs())));
         menu.Items.Add(new WinForms.ToolStripSeparator());
-        menu.Items.Add("Tamamen Çıkış Yap", null, (_, _) => Dispatcher.Invoke(ExitApplicationCleanly));
+        menu.Items.Add("Exit Completely", null, (_, _) => Dispatcher.Invoke(ExitApplicationCleanly));
 
         Drawing.Icon? trayIco = null;
         try
@@ -683,7 +683,7 @@ public partial class MainWindow : Window
 
             if (_isPaused)
             {
-                ActiveContentText.Text = "Gönderim Duraklatıldı";
+                ActiveContentText.Text = "Output Paused";
                 return;
             }
 
@@ -692,11 +692,11 @@ public partial class MainWindow : Window
             {
                 KnobGlowRing.Stroke = s_knobActiveBrush;
                 if (_hidDriver.LastHardwareVolume.HasValue)
-                    MockupVolumeText.Text = $"SES %{_hidDriver.LastHardwareVolume}";
+                    MockupVolumeText.Text = $"VOL {_hidDriver.LastHardwareVolume}%";
 
                 if (_settings.AllowKnobNativeOverlay)
                 {
-                    ActiveContentText.Text = $"GameDAC Tekerleği Aktif ({MockupVolumeText.Text}) — Menüye Yol Veriliyor";
+                    ActiveContentText.Text = $"GameDAC Wheel Active ({MockupVolumeText.Text}) — Yielding to Menu";
                     return;
                 }
             }
@@ -704,7 +704,7 @@ public partial class MainWindow : Window
             {
                 KnobGlowRing.Stroke = s_knobIdleBrush;
                 MockupVolumeText.Text = _hidDriver.LastHardwareVolume.HasValue
-                    ? $"SES %{_hidDriver.LastHardwareVolume}"
+                    ? $"VOL {_hidDriver.LastHardwareVolume}%"
                     : "GEN 2";
             }
 
@@ -729,7 +729,7 @@ public partial class MainWindow : Window
             double h = 3.0 + Math.Clamp(_uiBands[i], 0f, 1f) * 51.0;
             _desktopSpectrumBars[i].Height = h;
         }
-        ActiveAudioEndpointBadge.Text = $"Aktif Yakalanan Çıkış: {_audioAnalyzer.ActiveEndpointName}";
+        ActiveAudioEndpointBadge.Text = $"Active Capture Output: {_audioAnalyzer.ActiveEndpointName}";
     }
 
     private void UpdateHeroTelemetry(OledBitmap frame, string summary)
@@ -738,39 +738,39 @@ public partial class MainWindow : Window
             ActiveContentText.Text = summary;
 
         double litPct = frame.LitRatio() * 100.0;
-        string safety = litPct < 18 ? "Çok Güvenli" : (litPct < 40 ? "Dengeli" : "Parlak");
-        LitRatioText.Text = $"%{litPct:0.0} • {safety}";
+        string safety = litPct < 18 ? "Very Safe" : (litPct < 40 ? "Balanced" : "Bright");
+        LitRatioText.Text = $"{litPct:0.0}% • {safety}";
 
         var (sx, sy) = _burnInGuard.GetCurrentPixelOffset(_settings.PixelShift);
-        ShiftAndBrtText.Text = $"({sx:+#;-#;0}, {sy:+#;-#;0}) px • Seviye {_settings.Brightness}/10";
+        ShiftAndBrtText.Text = $"({sx:+#;-#;0}, {sy:+#;-#;0}) px • Level {_settings.Brightness}/10";
 
         SidebarAudioText.Text = _audioAnalyzer.IsAudioPlaying
-            ? $"Aktif (%{(int)Math.Clamp(_audioAnalyzer.MasterPeak * 140, 1, 100)})"
-            : "Sessiz";
+            ? $"Active ({(int)Math.Clamp(_audioAnalyzer.MasterPeak * 140, 1, 100)}%)"
+            : "Silent";
     }
 
     private void UpdateHardwareCardsUi()
     {
         string gpuTempPart = _statsService.GpuTempC.HasValue ? $" ({_statsService.GpuTempC:0}°C)" : "";
-        SidebarHwText.Text = $"%{_statsService.CpuPercent:0} / %{_statsService.GpuPercent:0}{gpuTempPart}";
+        SidebarHwText.Text = $"{_statsService.CpuPercent:0}% / {_statsService.GpuPercent:0}%{gpuTempPart}";
 
         CardCpuModelText.Text = _statsService.CpuName;
         string cpuTempStr = _statsService.CpuTempC.HasValue ? $" • {_statsService.CpuTempC:0}°C" : "";
-        CardCpuText.Text = $"%{_statsService.CpuPercent:0}{cpuTempStr}";
+        CardCpuText.Text = $"{_statsService.CpuPercent:0}%{cpuTempStr}";
         CardCpuBar.Value = _statsService.CpuPercent;
-        CardCpuSourceText.Text = $"Kaynak: {_statsService.CpuSourceInfo}";
+        CardCpuSourceText.Text = $"Source: {_statsService.CpuSourceInfo}";
 
         string vramInfo = _statsService.GpuVramTotalGb > 0.5
             ? $" • VRAM {_statsService.GpuVramUsedGb:0.1}/{_statsService.GpuVramTotalGb:0} GB"
             : "";
         CardGpuHeaderText.Text = $"{_statsService.GpuName}{vramInfo}";
         CardGpuText.Text = _statsService.GpuTempC.HasValue
-            ? $"%{_statsService.GpuPercent:0} • {_statsService.GpuTempC:0}°C"
-            : $"%{_statsService.GpuPercent:0}";
+            ? $"{_statsService.GpuPercent:0}% • {_statsService.GpuTempC:0}°C"
+            : $"{_statsService.GpuPercent:0}%";
         CardGpuBar.Value = _statsService.GpuPercent;
-        CardGpuSourceText.Text = $"Kaynak: {_statsService.GpuSourceInfo}";
+        CardGpuSourceText.Text = $"Source: {_statsService.GpuSourceInfo}";
 
-        CardRamText.Text = $"%{_statsService.RamPercent:0} ({_statsService.RamUsedGb:0.1} / {_statsService.RamTotalGb:0} GB)";
+        CardRamText.Text = $"{_statsService.RamPercent:0}% ({_statsService.RamUsedGb:0.1} / {_statsService.RamTotalGb:0} GB)";
         CardRamBar.Value = _statsService.RamPercent;
 
         CardNetText.Text = $"↓ {SystemStatsService.FormatSpeedShort(_statsService.NetDownKbps)}   ↑ {SystemStatsService.FormatSpeedShort(_statsService.NetUpKbps)}";
@@ -786,7 +786,7 @@ public partial class MainWindow : Window
         else
         {
             StatusDot.Fill = s_dotSearchingBrush;
-            DeviceStatusText.Text = "Arctis Nova Pro Aranıyor (Simülatör Aktif)";
+            DeviceStatusText.Text = "Searching for Arctis Nova Pro (Simulator Active)";
         }
     }
 
@@ -857,7 +857,7 @@ public partial class MainWindow : Window
         AudioEndpointCombo.Items.Clear();
         var autoItem = new ComboBoxItem
         {
-            Content = "Otomatik Akıllı Seçim (SteelSeries Sonar & Nova Pro Uyumlu)",
+            Content = "Auto Smart Select (SteelSeries Sonar & Nova Pro Aware)",
             Tag = "Auto"
         };
         AudioEndpointCombo.Items.Add(autoItem);
@@ -1023,10 +1023,10 @@ public partial class MainWindow : Window
         if (sender is RadioButton rb && int.TryParse(rb.Tag?.ToString(), out int modeVal))
         {
             _composer.IsPixelSweeperActive = false;
-            SweeperBtn.Content = "Piksel Süpürücü / Yenileyici Başlat";
+            SweeperBtn.Content = "Start Pixel Sweeper / Refresher";
             _settings.DisplayMode = (OledDisplayMode)modeVal;
             _isPaused = false;
-            PauseResumeButton.Content = "Gönderimi Duraklat";
+            PauseResumeButton.Content = "Pause Output";
             _settings.Save();
         }
     }
@@ -1034,10 +1034,10 @@ public partial class MainWindow : Window
     private void SwitchDisplayMode(OledDisplayMode mode)
     {
         _composer.IsPixelSweeperActive = false;
-        SweeperBtn.Content = "Piksel Süpürücü / Yenileyici Başlat";
+        SweeperBtn.Content = "Start Pixel Sweeper / Refresher";
         _settings.DisplayMode = mode;
         _isPaused = false;
-        PauseResumeButton.Content = "Gönderimi Duraklat";
+        PauseResumeButton.Content = "Pause Output";
         LoadSettingsIntoUi();
         _settings.Save();
     }
@@ -1073,7 +1073,7 @@ public partial class MainWindow : Window
     private void UpdateBrightnessLabel(int level)
     {
         if (BrightnessValueText is null) return;
-        string tag = level <= 3 ? "(OLED Dostu)" : (level <= 6 ? "(Orta)" : "(Yüksek)");
+        string tag = level <= 3 ? "(OLED Friendly)" : (level <= 6 ? "(Medium)" : "(High)");
         BrightnessValueText.Text = $"{level} / 10 {tag}";
     }
 
@@ -1087,10 +1087,10 @@ public partial class MainWindow : Window
     {
         _composer.IsPixelSweeperActive = !_composer.IsPixelSweeperActive;
         _isPaused = false;
-        PauseResumeButton.Content = "Gönderimi Duraklat";
+        PauseResumeButton.Content = "Pause Output";
         SweeperBtn.Content = _composer.IsPixelSweeperActive
-            ? "Piksel Süpürücüyü Durdur"
-            : "Piksel Süpürücü / Yenileyici Başlat";
+            ? "Stop Pixel Sweeper"
+            : "Start Pixel Sweeper / Refresher";
     }
 
     #endregion
@@ -1236,7 +1236,7 @@ public partial class MainWindow : Window
         if (StudioFrameInfoText is null) return;
 
         _studioFrameIndex = Math.Clamp(_studioFrameIndex, 0, Math.Max(0, _studioProject.Frames.Count - 1));
-        StudioFrameInfoText.Text = $"Kare {_studioFrameIndex + 1} / {_studioProject.Frames.Count}";
+        StudioFrameInfoText.Text = $"Frame {_studioFrameIndex + 1} / {_studioProject.Frames.Count}";
 
         var frame = GetCurrentStudioPreviewFrame();
         int outW = OledBitmap.ScreenWidth * StudioScale;
@@ -1577,9 +1577,9 @@ public partial class MainWindow : Window
     {
         var dlg = new Microsoft.Win32.SaveFileDialog
         {
-            Title = "Piksel Tasarımını / Animasyonunu .novaoled Olarak Kaydet",
-            Filter = "Nova OLED Tasarım Paketi (*.novaoled)|*.novaoled",
-            FileName = "tasarimim.novaoled"
+            Title = "Save Pixel Design / Animation as .novaoled",
+            Filter = "Nova OLED Design Package (*.novaoled)|*.novaoled",
+            FileName = "my_design.novaoled"
         };
 
         if (dlg.ShowDialog(this) == true)
@@ -1594,8 +1594,8 @@ public partial class MainWindow : Window
     {
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Topluluk .novaoled Tasarım Dosyası Aç",
-            Filter = "Nova OLED Tasarım Paketi (*.novaoled)|*.novaoled|Tüm Dosyalar (*.*)|*.*"
+            Title = "Open Community .novaoled Design File",
+            Filter = "Nova OLED Design Package (*.novaoled)|*.novaoled|All Files (*.*)|*.*"
         };
 
         if (dlg.ShowDialog(this) == true)
@@ -1618,7 +1618,7 @@ public partial class MainWindow : Window
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, $"Dosya açılamadı: {ex.Message}", "Nova OLED Studio", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(this, $"Could not open file: {ex.Message}", "Nova OLED Studio", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
     }
@@ -1627,12 +1627,12 @@ public partial class MainWindow : Window
     {
         _studioProject.SaveWorkspace();
         _composer.IsPixelSweeperActive = false;
-        SweeperBtn.Content = "Piksel Süpürücü / Yenileyici Başlat";
+        SweeperBtn.Content = "Start Pixel Sweeper / Refresher";
         _settings.ActiveGalleryKind = GallerySourceKind.PixelStudioProject;
         _settings.DisplayMode = OledDisplayMode.PixelStudioAndGallery;
         StudioLiveOledCheck.IsChecked = false;
         _isPaused = false;
-        PauseResumeButton.Content = "Gönderimi Duraklat";
+        PauseResumeButton.Content = "Pause Output";
         LoadSettingsIntoUi();
         _settings.Save();
     }
@@ -1650,12 +1650,12 @@ public partial class MainWindow : Window
     private void ActivateBuiltInGalleryPreset(string presetId)
     {
         _composer.IsPixelSweeperActive = false;
-        SweeperBtn.Content = "Piksel Süpürücü / Yenileyici Başlat";
+        SweeperBtn.Content = "Start Pixel Sweeper / Refresher";
         _settings.BuiltInPreset = presetId;
         _settings.ActiveGalleryKind = GallerySourceKind.BuiltInPreset;
         _settings.DisplayMode = OledDisplayMode.PixelStudioAndGallery;
         _isPaused = false;
-        PauseResumeButton.Content = "Gönderimi Duraklat";
+        PauseResumeButton.Content = "Pause Output";
         LoadSettingsIntoUi();
         _settings.Save();
     }
@@ -1664,19 +1664,19 @@ public partial class MainWindow : Window
     {
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "OLED Ekran İçin Resim veya Hareketli GIF Seçin",
-            Filter = "Görsel ve GIF Dosyaları (*.gif;*.png;*.jpg;*.jpeg;*.bmp)|*.gif;*.png;*.jpg;*.jpeg;*.bmp|Tüm Dosyalar (*.*)|*.*"
+            Title = "Choose Image or Animated GIF for OLED Screen",
+            Filter = "Image and GIF Files (*.gif;*.png;*.jpg;*.jpeg;*.bmp)|*.gif;*.png;*.jpg;*.jpeg;*.bmp|All Files (*.*)|*.*"
         };
 
         if (dlg.ShowDialog(this) == true)
         {
             _composer.IsPixelSweeperActive = false;
-            SweeperBtn.Content = "Piksel Süpürücü / Yenileyici Başlat";
+            SweeperBtn.Content = "Start Pixel Sweeper / Refresher";
             _settings.CustomMediaPath = dlg.FileName;
             _settings.ActiveGalleryKind = GallerySourceKind.ExternalImageOrGif;
             _settings.DisplayMode = OledDisplayMode.PixelStudioAndGallery;
             _isPaused = false;
-            PauseResumeButton.Content = "Gönderimi Duraklat";
+            PauseResumeButton.Content = "Pause Output";
             LoadSettingsIntoUi();
             _settings.Save();
         }
@@ -1693,7 +1693,7 @@ public partial class MainWindow : Window
 
         if (frame is null)
         {
-            MessageBox.Show(this, "Önce bilgisayardan bir resim veya GIF seçin.", "Nova OLED Studio", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, "Please select an image or GIF from your PC first.", "Nova OLED Studio", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -1708,9 +1708,9 @@ public partial class MainWindow : Window
     {
         if (SelectedFileText is null) return;
         if (!string.IsNullOrWhiteSpace(_settings.CustomMediaPath) && File.Exists(_settings.CustomMediaPath))
-            SelectedFileText.Text = $"Aktif Dosya: {_settings.CustomMediaPath}";
+            SelectedFileText.Text = $"Active File: {_settings.CustomMediaPath}";
         else
-            SelectedFileText.Text = "Henüz dışarıdan bir GIF veya görsel seçilmedi.";
+            SelectedFileText.Text = "No external GIF or image selected yet.";
     }
 
     #endregion
@@ -1745,10 +1745,10 @@ public partial class MainWindow : Window
 
             string actionName = rule.Action switch
             {
-                GameProfileAction.HardwareMonitor => "Dev Donanım Monitörü",
-                GameProfileAction.AudioVisualizer => "Ses Visualizer",
-                GameProfileAction.BlankScreen => "Ekranı Karart",
-                _ => "Sadece Saat"
+                GameProfileAction.HardwareMonitor => "Hardware Monitor",
+                GameProfileAction.AudioVisualizer => "Audio Visualizer",
+                GameProfileAction.BlankScreen => "Blank Screen",
+                _ => "Clock Only"
             };
 
             var chk = new CheckBox
@@ -1763,7 +1763,7 @@ public partial class MainWindow : Window
 
             var delBtn = new Button
             {
-                Content = "Sil",
+                Content = "Delete",
                 Style = (Style)FindResource("SecondaryButton"),
                 Padding = new Thickness(10, 3, 10, 3)
             };
@@ -1829,30 +1829,30 @@ public partial class MainWindow : Window
     private void OnPauseResumeClick(object sender, RoutedEventArgs e)
     {
         _isPaused = !_isPaused;
-        PauseResumeButton.Content = _isPaused ? "Gönderime Devam Et" : "Gönderimi Duraklat";
+        PauseResumeButton.Content = _isPaused ? "Resume Output" : "Pause Output";
     }
 
     private void OnBlankNowClick(object sender, RoutedEventArgs e)
     {
         _composer.IsPixelSweeperActive = false;
-        SweeperBtn.Content = "Piksel Süpürücü / Yenileyici Başlat";
+        SweeperBtn.Content = "Start Pixel Sweeper / Refresher";
         _isPaused = true;
-        PauseResumeButton.Content = "Gönderime Devam Et";
+        PauseResumeButton.Content = "Resume Output";
         _queuedSpecialCmd = 1;
         _usbWakeEvent.Set();
         UpdateMockupOledPreview(new OledBitmap());
-        ActiveContentText.Text = "Ekran Tamamen Karartıldı (%0 Aktif Piksel)";
+        ActiveContentText.Text = "Screen Blanked Completely (0% Active Pixels)";
     }
 
     private void OnReturnStockUiClick(object sender, RoutedEventArgs e)
     {
         _composer.IsPixelSweeperActive = false;
-        SweeperBtn.Content = "Piksel Süpürücü / Yenileyici Başlat";
+        SweeperBtn.Content = "Start Pixel Sweeper / Refresher";
         _isPaused = true;
-        PauseResumeButton.Content = "Gönderime Devam Et";
+        PauseResumeButton.Content = "Resume Output";
         _queuedSpecialCmd = 2;
         _usbWakeEvent.Set();
-        ActiveContentText.Text = "Orijinal SteelSeries GameDAC Menüsüne Dönüldü";
+        ActiveContentText.Text = "Returned to Original SteelSeries GameDAC Menu";
     }
 
     private void ShowTrayMinimizedHintOnce()
@@ -1863,8 +1863,8 @@ public partial class MainWindow : Window
         {
             _trayIcon.ShowBalloonTip(
                 2500,
-                "Nova OLED Arka Planda Çalışıyor",
-                "OLED ekranınız güncellenmeye devam ediyor. Tamamen kapatmak için sağ alttaki simgeye sağ tıklayın.",
+                "Nova OLED Running in Background",
+                "Your OLED screen keeps updating. Right-click the tray icon near the clock to exit completely.",
                 WinForms.ToolTipIcon.Info);
         }
         catch { }

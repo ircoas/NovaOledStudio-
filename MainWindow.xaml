@@ -102,7 +102,7 @@
                         <TextBlock Text="Nova OLED" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                         <StackPanel Orientation="Horizontal" Margin="0,1,0,0">
                             <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="#30D158" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="DeviceStatusText" Text="Arctis Nova Pro Aranıyor..." FontSize="10.5" FontWeight="Medium" Foreground="{DynamicResource TextMutedBrush}" MaxWidth="190" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="DeviceStatusText" Text="Searching for Arctis Nova Pro..." FontSize="10.5" FontWeight="Medium" Foreground="{DynamicResource TextMutedBrush}" MaxWidth="190" TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
@@ -164,12 +164,12 @@
                             </Canvas>
 
                             <StackPanel x:Name="NavTabsHost" Orientation="Horizontal" VerticalAlignment="Center">
-                                <RadioButton x:Name="NavTab0" Content="Genel Bakış" Tag="{StaticResource IconGrid}" GroupName="MainNav" Style="{StaticResource GlassNavPill}" IsChecked="True" Checked="OnNavTabChanged"/>
-                                <RadioButton x:Name="NavTab1" Content="Medya" Tag="{StaticResource IconWave}" GroupName="MainNav" Style="{StaticResource GlassNavPill}" Checked="OnNavTabChanged"/>
-                                <RadioButton x:Name="NavTab2" Content="Stüdyo" Tag="{StaticResource IconBrush}" GroupName="MainNav" Style="{StaticResource GlassNavPill}" Checked="OnNavTabChanged"/>
-                                <RadioButton x:Name="NavTab3" Content="Galeri" Tag="{StaticResource IconGallery}" GroupName="MainNav" Style="{StaticResource GlassNavPill}" Checked="OnNavTabChanged"/>
-                                <RadioButton x:Name="NavTab4" Content="Donanım" Tag="{StaticResource IconChip}" GroupName="MainNav" Style="{StaticResource GlassNavPill}" Checked="OnNavTabChanged"/>
-                                <RadioButton x:Name="NavTab5" Content="Koruma" Tag="{StaticResource IconShield}" GroupName="MainNav" Style="{StaticResource GlassNavPill}" Checked="OnNavTabChanged"/>
+                                <RadioButton x:Name="NavTab0" Content="Overview" Tag="{StaticResource IconGrid}" GroupName="MainNav" Style="{StaticResource GlassNavPill}" IsChecked="True" Checked="OnNavTabChanged"/>
+                                <RadioButton x:Name="NavTab1" Content="Media" Tag="{StaticResource IconWave}" GroupName="MainNav" Style="{StaticResource GlassNavPill}" Checked="OnNavTabChanged"/>
+                                <RadioButton x:Name="NavTab2" Content="Studio" Tag="{StaticResource IconBrush}" GroupName="MainNav" Style="{StaticResource GlassNavPill}" Checked="OnNavTabChanged"/>
+                                <RadioButton x:Name="NavTab3" Content="Gallery" Tag="{StaticResource IconGallery}" GroupName="MainNav" Style="{StaticResource GlassNavPill}" Checked="OnNavTabChanged"/>
+                                <RadioButton x:Name="NavTab4" Content="Hardware" Tag="{StaticResource IconChip}" GroupName="MainNav" Style="{StaticResource GlassNavPill}" Checked="OnNavTabChanged"/>
+                                <RadioButton x:Name="NavTab5" Content="Protection" Tag="{StaticResource IconShield}" GroupName="MainNav" Style="{StaticResource GlassNavPill}" Checked="OnNavTabChanged"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -177,18 +177,18 @@
 
                 <!-- Right: Clean Theme Pill + Tray + Window Controls -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
-                    <Button x:Name="ThemeToggleButton" Style="{StaticResource SecondaryButton}" Padding="10,6" Margin="0,0,8,0" Click="OnToggleThemeClick" ToolTip="Açık ve Koyu görünüm arasında anında geçiş yap">
+                    <Button x:Name="ThemeToggleButton" Style="{StaticResource SecondaryButton}" Padding="10,6" Margin="0,0,8,0" Click="OnToggleThemeClick" ToolTip="Switch instantly between Light and Dark mode">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Viewbox Width="13" Height="13" Margin="0,0,6,0">
                                 <Path x:Name="ThemeToggleIcon" Data="{StaticResource IconSun}" Fill="{DynamicResource AccentPrimaryBrush}"/>
                             </Viewbox>
-                            <TextBlock x:Name="ThemeToggleText" Text="Açık Görünüm" FontSize="11.5" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="ThemeToggleText" Text="Light Mode" FontSize="11.5" FontWeight="SemiBold"/>
                         </StackPanel>
                     </Button>
-                    <Button Content="Tepsiye" ToolTip="Saatin Yanındaki Sistem Tepsisine Küçült" Style="{StaticResource SecondaryButton}" Padding="9,6" FontSize="11" Margin="0,0,6,0" Click="OnMinimizeToTrayClick"/>
-                    <Button Content="—" ToolTip="Simge Durumuna Küçült" Style="{StaticResource TitleBarButton}" Click="OnMinWindowClick"/>
-                    <Button x:Name="MaxRestoreBtn" Content="□" ToolTip="Tam Ekran / Önceki Boyut" Style="{StaticResource TitleBarButton}" Click="OnMaxRestoreWindowClick"/>
-                    <Button Content="✕" ToolTip="Kapat" Style="{StaticResource TitleBarButton}" Click="OnCloseWindowClick"/>
+                    <Button Content="To Tray" ToolTip="Minimize to the system tray near the clock" Style="{StaticResource SecondaryButton}" Padding="9,6" FontSize="11" Margin="0,0,6,0" Click="OnMinimizeToTrayClick"/>
+                    <Button Content="—" ToolTip="Minimize" Style="{StaticResource TitleBarButton}" Click="OnMinWindowClick"/>
+                    <Button x:Name="MaxRestoreBtn" Content="□" ToolTip="Maximize / Restore" Style="{StaticResource TitleBarButton}" Click="OnMaxRestoreWindowClick"/>
+                    <Button Content="✕" ToolTip="Close" Style="{StaticResource TitleBarButton}" Click="OnCloseWindowClick"/>
                 </StackPanel>
             </Grid>
 
@@ -245,7 +245,7 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
 
-                                        <Border Grid.Column="0" Width="21" Height="21" CornerRadius="10.5" BorderBrush="#475569" BorderThickness="1.5" Background="#0F131C" VerticalAlignment="Center" HorizontalAlignment="Left" ToolTip="GameDAC Dokunmatik Geri Tuşu">
+                                        <Border Grid.Column="0" Width="21" Height="21" CornerRadius="10.5" BorderBrush="#475569" BorderThickness="1.5" Background="#0F131C" VerticalAlignment="Center" HorizontalAlignment="Left" ToolTip="GameDAC Touch Back Button">
                                             <Ellipse Width="5" Height="5" Fill="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
 
@@ -302,47 +302,47 @@
                             <StackPanel Grid.Column="1" Margin="22,0,0,0" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,6">
                                     <Border Background="{DynamicResource BadgeBgBrush}" BorderBrush="{DynamicResource BadgeBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="8,2.5">
-                                        <TextBlock Text="CANLI OLED" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                        <TextBlock Text="LIVE OLED" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
                                     </Border>
                                     <Border Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1" CornerRadius="6" Padding="8,2.5" Margin="7,0,0,0">
-                                        <TextBlock Text="128×64 PİKSEL" FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentSecondaryBrush}"/>
+                                        <TextBlock Text="128×64 PIXELS" FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentSecondaryBrush}"/>
                                     </Border>
                                 </StackPanel>
 
-                                <TextBlock x:Name="ActiveContentText" Text="Hazırlanıyor..." FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,0,12"/>
+                                <TextBlock x:Name="ActiveContentText" Text="Preparing..." FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,0,12"/>
 
                                 <UniformGrid Columns="4" Margin="0,0,0,12">
-                                    <Border Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1" CornerRadius="12" Padding="10,7" Margin="0,0,6,0" ToolTip="Ekranda aynı anda yanan beyaz piksel oranı. %25 altı OLED ömrü için en idealidir.">
+                                    <Border Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1" CornerRadius="12" Padding="10,7" Margin="0,0,6,0" ToolTip="Percentage of white pixels lit simultaneously. Below 25% is ideal for OLED lifespan.">
                                         <StackPanel>
-                                            <TextBlock Text="PİKSEL YÜKÜ" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
-                                            <TextBlock x:Name="LitRatioText" Text="%0.0" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentSecondaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                            <TextBlock Text="PIXEL LOAD" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
+                                            <TextBlock x:Name="LitRatioText" Text="0.0%" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentSecondaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </Border>
-                                    <Border Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1" CornerRadius="12" Padding="10,7" Margin="3,0,3,0" ToolTip="Piksel gezdirme kayma miktarı ve donanım parlaklığı.">
+                                    <Border Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1" CornerRadius="12" Padding="10,7" Margin="3,0,3,0" ToolTip="Current pixel-shift offset and hardware brightness level.">
                                         <StackPanel>
-                                            <TextBlock Text="ORBİT / PARLAKLIK" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
+                                            <TextBlock Text="ORBIT / BRIGHTNESS" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
                                             <TextBlock x:Name="ShiftAndBrtText" Text="(0,0) • 2/10" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentGreenBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1" CornerRadius="12" Padding="10,7" Margin="3,0,3,0">
                                         <StackPanel>
                                             <TextBlock Text="CPU / GPU" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
-                                            <TextBlock x:Name="SidebarHwText" Text="%0 / %0" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                            <TextBlock x:Name="SidebarHwText" Text="0% / 0%" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1" CornerRadius="12" Padding="10,7" Margin="6,0,0,0">
                                         <StackPanel>
-                                            <TextBlock Text="SES AKIŞI" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
-                                            <TextBlock x:Name="SidebarAudioText" Text="Sessiz" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentSecondaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                            <TextBlock Text="AUDIO STREAM" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
+                                            <TextBlock x:Name="SidebarAudioText" Text="Silent" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentSecondaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </Border>
                                 </UniformGrid>
 
                                 <WrapPanel VerticalAlignment="Center">
-                                    <Button x:Name="PauseResumeButton" Content="Gönderimi Duraklat" Style="{StaticResource PrimaryButton}" Padding="14,7" Margin="0,0,8,0" Click="OnPauseResumeClick"/>
-                                    <Button Content="Ekranı Karart" ToolTip="OLED piksellerini tamamen kapatır (%0 parlaklık)" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="OnBlankNowClick"/>
-                                    <Button Content="Stok Menü" ToolTip="SteelSeries orijinal GameDAC menüsüne döner" Style="{StaticResource SecondaryButton}" Margin="0,0,14,0" Click="OnReturnStockUiClick"/>
-                                    <CheckBox x:Name="PixelGridCheck" Content="Piksel Izgarası" ToolTip="Önizlemede gerçekçi OLED piksel aralıklarını gösterir" VerticalAlignment="Center" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                                    <Button x:Name="PauseResumeButton" Content="Pause Output" Style="{StaticResource PrimaryButton}" Padding="14,7" Margin="0,0,8,0" Click="OnPauseResumeClick"/>
+                                    <Button Content="Blank Screen" ToolTip="Turns all OLED pixels completely off (0% lit)" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="OnBlankNowClick"/>
+                                    <Button Content="Stock Menu" ToolTip="Returns to the original SteelSeries GameDAC menu" Style="{StaticResource SecondaryButton}" Margin="0,0,14,0" Click="OnReturnStockUiClick"/>
+                                    <CheckBox x:Name="PixelGridCheck" Content="Pixel Grid" ToolTip="Show realistic OLED pixel spacing in the preview" VerticalAlignment="Center" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Grid>
@@ -359,16 +359,16 @@
 
                     <!-- ==================== PAGE 0: OVERVIEW & MODES ==================== -->
                     <StackPanel x:Name="Page0Overview" Visibility="Visible">
-                        <TextBlock Text="EKRAN MODU SEÇİN" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="4,0,0,9"/>
+                        <TextBlock Text="SELECT DISPLAY MODE" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="4,0,0,9"/>
 
                         <UniformGrid Columns="3">
                             <RadioButton x:Name="ModeCardSmart" GroupName="DisplayModeCards" Style="{StaticResource ModeCardRadio}" Tag="0" Checked="OnModeCardChecked">
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                         <Viewbox Width="16" Height="16" Margin="0,0,8,0"><Path Data="{StaticResource IconBolt}" Fill="#FF642E"/></Viewbox>
-                                        <TextBlock Text="Akıllı Otomatik Mod" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="Smart Auto Mode" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     </StackPanel>
-                                    <TextBlock Text="Müzik veya Soundpad sesi çalarken şarkıyı ve spektrumu, ses durduğunda aşağıda seçtiğiniz bekleme ekranını gösterir."
+                                    <TextBlock Text="Shows track info and spectrum while music or Soundpad plays, and switches to your chosen idle screen when silent."
                                                FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </RadioButton>
@@ -377,9 +377,9 @@
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                         <Viewbox Width="16" Height="16" Margin="0,0,8,0"><Path Data="{StaticResource IconWave}" Fill="#38E8FF"/></Viewbox>
-                                        <TextBlock Text="Canlı Ses Visualizer" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="Live Audio Visualizer" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     </StackPanel>
-                                    <TextBlock Text="SteelSeries Sonar ve kulaklık çıkışını yakalayıp ses ritmine göre canlı 16-bant ekolayzır, ayna dalga veya osiloskop oynatır."
+                                    <TextBlock Text="Captures your SteelSeries Sonar or headset output to render a live 16-band equalizer, mirror wave, or oscilloscope."
                                                FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </RadioButton>
@@ -388,9 +388,9 @@
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                         <Viewbox Width="16" Height="16" Margin="0,0,8,0"><Path Data="{StaticResource IconMusic}" Fill="#34D399"/></Viewbox>
-                                        <TextBlock Text="Sadece Medya (Hayalet)" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="Media Only (Stealth)" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     </StackPanel>
-                                    <TextBlock Text="Yalnızca müzik veya ses efekti çalarken ekranı uyandırır; ses durduğu an OLED ekranı %0 tam siyaha kapatır."
+                                    <TextBlock Text="Wakes the OLED only when music or a sound effect plays; blanks the screen to pure black the instant audio stops."
                                                FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </RadioButton>
@@ -399,9 +399,9 @@
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                         <Viewbox Width="16" Height="16" Margin="0,0,8,0"><Path Data="{StaticResource IconClock}" Fill="#FBBF24"/></Viewbox>
-                                        <TextBlock Text="Saat &amp; Takvim" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="Clock &amp; Calendar" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     </StackPanel>
-                                    <TextBlock Text="Modern Büyük Saat, Minimal Gece Koruma (%3 piksel) veya Siber HUD tasarımlarından birini sürekli gösterir."
+                                    <TextBlock Text="Continuously displays Modern Large Clock, Minimal Zen Night Clock (3% pixels), or Cyber HUD style."
                                                FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </RadioButton>
@@ -410,9 +410,9 @@
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                         <Viewbox Width="16" Height="16" Margin="0,0,8,0"><Path Data="{StaticResource IconChip}" Fill="#F43F5E"/></Viewbox>
-                                        <TextBlock Text="Donanım Monitörü" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="Hardware Monitor" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     </StackPanel>
-                                    <TextBlock Text="Uzaktan bile rahat okunan dev piksel rakamlarla CPU %, GPU % / sıcaklığı (°C), RAM ve canlı ağ hızını gösterir."
+                                    <TextBlock Text="Shows large, easy-to-read pixel digits for CPU %, GPU % / temperature (°C), RAM, and live network speed."
                                                FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </RadioButton>
@@ -421,9 +421,9 @@
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                         <Viewbox Width="16" Height="16" Margin="0,0,8,0"><Path Data="{StaticResource IconBrush}" Fill="#A78BFA"/></Viewbox>
-                                        <TextBlock Text="Piksel Stüdyo &amp; Galeri" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="Pixel Studio &amp; Gallery" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     </StackPanel>
-                                    <TextBlock Text="Kendi çizdiğiniz 128×64 animasyonu, hazır şablon galerisini (Alfa 147, Kaset, Matrix vb.) veya özel GIF/resmi oynatır."
+                                    <TextBlock Text="Plays your custom 128×64 animation, built-in gallery presets (Alfa 147, Cassette, Matrix, etc.), or custom GIF/image."
                                                FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </RadioButton>
@@ -439,27 +439,27 @@
                                     </Grid.ColumnDefinitions>
 
                                     <StackPanel Margin="0,0,16,0">
-                                        <TextBlock Text="AKILLI MOD BEKLEME EKRANI" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}"/>
-                                        <TextBlock Text="Müzik veya video durduğunda ekran otomatik olarak hangi görünüme geçsin?" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,8"/>
+                                        <TextBlock Text="SMART MODE IDLE SCREEN" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}"/>
+                                        <TextBlock Text="Which view should the screen switch to when music or video stops?" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,8"/>
                                         <ComboBox x:Name="SmartFallbackCombo" SelectionChanged="OnSettingsChanged">
-                                            <ComboBoxItem Content="Saat &amp; Takvim Göster" Tag="3"/>
-                                            <ComboBoxItem Content="Piksel Stüdyosu / Seçili Galeri Şablonunu Göster" Tag="5"/>
-                                            <ComboBoxItem Content="Dev Donanım Monitörünü (CPU / GPU) Göster" Tag="4"/>
-                                            <ComboBoxItem Content="Ses Varsa Visualizer, Yoksa Saat Göster" Tag="1"/>
+                                            <ComboBoxItem Content="Show Clock &amp; Calendar" Tag="3"/>
+                                            <ComboBoxItem Content="Show Pixel Studio / Selected Gallery Preset" Tag="5"/>
+                                            <ComboBoxItem Content="Show Large Hardware Monitor (CPU / GPU)" Tag="4"/>
+                                            <ComboBoxItem Content="Show Visualizer on Audio, Clock When Silent" Tag="1"/>
                                         </ComboBox>
                                     </StackPanel>
 
                                     <StackPanel Grid.Column="1" Margin="16,0,0,0">
-                                        <TextBlock Text="SAAT GÖRÜNÜM STİLİ" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}"/>
-                                        <TextBlock Text="Minimal Zen modu sadece %3 piksel yakarak karanlık odada maksimum koruma sağlar." FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,8"/>
+                                        <TextBlock Text="CLOCK VISUAL STYLE" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}"/>
+                                        <TextBlock Text="Minimal Zen lights only ~3% of pixels for maximum OLED protection in a dark room." FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,8"/>
                                         <ComboBox x:Name="ClockStyleCombo" SelectionChanged="OnSettingsChanged">
-                                            <ComboBoxItem Content="Modern Büyük Dijital Saat + Tarih"/>
-                                            <ComboBoxItem Content="Minimal Zen Gece Saati (%3 Piksel • İzi Gizler)"/>
-                                            <ComboBoxItem Content="Siber Komuta HUD Kadranı"/>
+                                            <ComboBoxItem Content="Modern Large Digital Clock + Date"/>
+                                            <ComboBoxItem Content="Minimal Zen Night Clock (3% Pixels • Anti-Burn-In)"/>
+                                            <ComboBoxItem Content="Cyber Command HUD Dial"/>
                                         </ComboBox>
                                         <WrapPanel Margin="0,9,0,0">
-                                            <CheckBox x:Name="ShowSecondsCheck" Content="Saniyeyi Göster" Margin="0,0,20,0" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
-                                            <CheckBox x:Name="ShowDateCheck" Content="Tarih &amp; Günü Göster" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                                            <CheckBox x:Name="ShowSecondsCheck" Content="Show Seconds" Margin="0,0,20,0" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                                            <CheckBox x:Name="ShowDateCheck" Content="Show Date &amp; Day" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
                                         </WrapPanel>
                                     </StackPanel>
                                 </Grid>
@@ -480,16 +480,16 @@
                                 <Grid>
                                     <Border Height="1" VerticalAlignment="Top" Margin="10,-16,10,0" Background="{DynamicResource GlassTopSheenBrush}" IsHitTestVisible="False"/>
                                     <StackPanel>
-                                        <TextBlock Text="MEDYA KAYNAĞI ÖNCELİK SIRALAMASI" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
-                                        <TextBlock Text="Aynı anda iki uygulama ses çalarsa üst sıradaki kazanır. Örneğin Soundpad 1. sıradayken Spotify çalsa bile bastığınız ses efekti anında ekrana yansır; efekt bitince Spotify geri gelir."
+                                        <TextBlock Text="MEDIA SOURCE PRIORITY ORDER" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                        <TextBlock Text="If two apps play audio at the same time, the higher-ranked source wins. For example, with Soundpad at #1, triggering a sound effect instantly overrides Spotify and switches back when it ends."
                                                    FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,12"/>
 
                                         <StackPanel x:Name="MediaPriorityListPanel"/>
 
                                         <Border Background="{DynamicResource InfoBannerBgBrush}" BorderBrush="{DynamicResource InfoBannerBorderBrush}" BorderThickness="1" CornerRadius="12" Padding="12,10" Margin="0,10,0,0">
                                             <StackPanel>
-                                                <CheckBox x:Name="HybridMediaSpectrumCheck" Content="Hibrit Spektrum (Şarkı Altında Canlı Ekolayzır)" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
-                                                <TextBlock Text="Açıkken şarkı adının altında süre çubuğu yerine müziğin ritmine göre oynayan mini ses barları görünür."
+                                                <CheckBox x:Name="HybridMediaSpectrumCheck" Content="Hybrid Spectrum (Live Equalizer Under Track Info)" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                                                <TextBlock Text="When enabled, mini audio bars reacting to the beat replace the progress bar under the song title."
                                                            FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="52,1,0,0"/>
                                             </StackPanel>
                                         </Border>
@@ -502,41 +502,41 @@
                                 <Grid>
                                     <Border Height="1" VerticalAlignment="Top" Margin="10,-16,10,0" Background="{DynamicResource GlassTopSheenBrush}" IsHitTestVisible="False"/>
                                     <StackPanel>
-                                        <TextBlock Text="CANLI SES VISUALIZER (SONAR UYUMLU)" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}"/>
-                                        <TextBlock x:Name="ActiveAudioEndpointBadge" Text="Aktif Yakalanan Kanal: Otomatik Taranıyor..."
+                                        <TextBlock Text="LIVE AUDIO VISUALIZER (SONAR-AWARE)" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}"/>
+                                        <TextBlock x:Name="ActiveAudioEndpointBadge" Text="Active Capture Channel: Scanning..."
                                                    FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentGreenBrush}" Margin="0,4,0,10" TextTrimming="CharacterEllipsis"/>
 
                                         <Border Background="{DynamicResource SpectrumBoxBgBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1" CornerRadius="12" Padding="10,8" Height="76" Margin="0,0,0,12">
                                             <UniformGrid x:Name="DesktopSpectrumBarsGrid" Rows="1" Columns="16" VerticalAlignment="Stretch"/>
                                         </Border>
 
-                                        <TextBlock Text="Yakalanacak Ses Çıkış Kanalı:" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                        <TextBlock Text="Otomatik mod, SteelSeries Sonar kullanıyorsanız müziğin aktığı kanalı kendisi bulur." FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,6"/>
+                                        <TextBlock Text="Audio Output Channel to Capture:" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="Auto mode automatically detects whichever channel is carrying audio if you use SteelSeries Sonar." FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,6"/>
                                         <Grid Margin="0,0,0,12">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <ComboBox x:Name="AudioEndpointCombo" SelectionChanged="OnAudioEndpointSelectionChanged"/>
-                                            <Button Grid.Column="1" Content="Yenile" Style="{StaticResource SecondaryButton}" Margin="7,0,0,0" Click="OnRefreshAudioEndpointsClick"/>
+                                            <Button Grid.Column="1" Content="Refresh" Style="{StaticResource SecondaryButton}" Margin="7,0,0,0" Click="OnRefreshAudioEndpointsClick"/>
                                         </Grid>
 
-                                        <TextBlock Text="Visualizer Görsel Stili:" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,5"/>
+                                        <TextBlock Text="Visualizer Style:" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,5"/>
                                         <ComboBox x:Name="VisualizerStyleCombo" Margin="0,0,0,12" SelectionChanged="OnSettingsChanged">
-                                            <ComboBoxItem Content="16-Bant Spektrum Barları (Tepe Noktalı)"/>
-                                            <ComboBoxItem Content="Simetrik Ayna Ses Dalgası (Soundwave)"/>
-                                            <ComboBoxItem Content="Canlı Osiloskop Dalga Formu"/>
-                                            <ComboBoxItem Content="Hibrit: Şarkı Başlığı + Alt Spektrum"/>
+                                            <ComboBoxItem Content="16-Band Spectrum Bars (Peak Dots)"/>
+                                            <ComboBoxItem Content="Symmetric Mirror Soundwave"/>
+                                            <ComboBoxItem Content="Live Oscilloscope Waveform"/>
+                                            <ComboBoxItem Content="Hybrid: Track Title + Bottom Spectrum"/>
                                         </ComboBox>
 
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="Ses Hassasiyeti (Gain): " FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <TextBlock Text="Audio Sensitivity (Gain): " FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                             <TextBlock x:Name="GainValueText" Text="1.6x" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}"/>
                                         </StackPanel>
-                                        <TextBlock Text="Düşük ses seviyesinde dinliyorsanız yükseltin; barlar hep tavana çarpıyorsa düşürün." FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,4"/>
+                                        <TextBlock Text="Increase if listening at low volume; decrease if the bars stay pinned at the top." FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,4"/>
                                         <Slider x:Name="VisualizerGainSlider" Minimum="0.5" Maximum="4.0" Value="1.6" TickFrequency="0.1" ValueChanged="OnGainSliderChanged"/>
 
-                                        <Button Content="OLED'de Tam Ekran Visualizer Aç" Style="{StaticResource PrimaryButton}" Margin="0,12,0,0" Click="OnTryVisualizerClick"/>
+                                        <Button Content="Open Full-Screen Visualizer on OLED" Style="{StaticResource PrimaryButton}" Margin="0,12,0,0" Click="OnTryVisualizerClick"/>
                                     </StackPanel>
                                 </Grid>
                             </Border>
@@ -555,29 +555,29 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel>
-                                            <TextBlock Text="128×64 PİKSEL ÇİZİM &amp; ANİMASYON STÜDYOSU" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
-                                            <TextBlock Text="Sol Tık: Beyaz Çiz  •  Sağ Tık: Siyah Sil  •  Birden fazla kare ekleyip kendi animasyonunuzu yapabilir, '.novaoled' olarak kaydedip forumda paylaşabilirsiniz."
+                                            <TextBlock Text="128×64 PIXEL DRAWING &amp; ANIMATION STUDIO" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                            <TextBlock Text="Left Click: Draw White  •  Right Click: Erase Black  •  Add multiple frames to build animations and export '.novaoled' files to share."
                                                        FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <CheckBox x:Name="StudioLiveOledCheck" Grid.Column="1" Content="Çizerken Anlık OLED'de Göster" FontWeight="SemiBold" VerticalAlignment="Center" ToolTip="Aktifken tuvale dokunduğunuz her piksel anında kulaklık ekranında görünür"/>
+                                        <CheckBox x:Name="StudioLiveOledCheck" Grid.Column="1" Content="Mirror Live to OLED While Drawing" FontWeight="SemiBold" VerticalAlignment="Center" ToolTip="When enabled, every pixel change appears immediately on your headset display"/>
                                     </Grid>
 
                                     <WrapPanel Margin="0,0,0,8">
-                                        <RadioButton x:Name="ToolPen1" Content="Kalem 1px" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" IsChecked="True" Tag="Pen1" Checked="OnStudioToolChanged"/>
-                                        <RadioButton Content="Kalem 2px" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="Pen2" Checked="OnStudioToolChanged"/>
-                                        <RadioButton Content="Silgi 3px" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="Eraser" Checked="OnStudioToolChanged"/>
-                                        <RadioButton Content="Düz Çizgi" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="Line" Checked="OnStudioToolChanged"/>
-                                        <RadioButton Content="Çerçeve" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="Rect" Checked="OnStudioToolChanged"/>
-                                        <RadioButton Content="Dolu Kutu" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="FillRect" Checked="OnStudioToolChanged"/>
-                                        <RadioButton Content="Daire" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="Circle" Checked="OnStudioToolChanged"/>
-                                        <RadioButton Content="Yazı Damgası" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="Text" Checked="OnStudioToolChanged" ToolTip="Aşağıdaki metni tuvalde tıkladığınız yere basar"/>
+                                        <RadioButton x:Name="ToolPen1" Content="Pen 1px" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" IsChecked="True" Tag="Pen1" Checked="OnStudioToolChanged"/>
+                                        <RadioButton Content="Pen 2px" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="Pen2" Checked="OnStudioToolChanged"/>
+                                        <RadioButton Content="Eraser 3px" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="Eraser" Checked="OnStudioToolChanged"/>
+                                        <RadioButton Content="Line" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="Line" Checked="OnStudioToolChanged"/>
+                                        <RadioButton Content="Rectangle" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="Rect" Checked="OnStudioToolChanged"/>
+                                        <RadioButton Content="Filled Box" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="FillRect" Checked="OnStudioToolChanged"/>
+                                        <RadioButton Content="Circle" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="Circle" Checked="OnStudioToolChanged"/>
+                                        <RadioButton Content="Text Stamp" GroupName="PixelTools" Style="{StaticResource ToolPillRadio}" Tag="Text" Checked="OnStudioToolChanged" ToolTip="Stamps the text below wherever you click on the canvas"/>
                                     </WrapPanel>
 
                                     <Border Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1" CornerRadius="12" Padding="12,8" Margin="0,0,0,12">
                                         <WrapPanel VerticalAlignment="Center">
-                                            <TextBlock Text="Damga Metni:" VerticalAlignment="Center" FontSize="12" Margin="0,0,8,0"/>
+                                            <TextBlock Text="Stamp Text:" VerticalAlignment="Center" FontSize="12" Margin="0,0,8,0"/>
                                             <TextBox x:Name="StudioStampTextBox" Text="ALFA 147" Width="150" Margin="0,0,12,0"/>
-                                            <TextBlock Text="Boyut:" VerticalAlignment="Center" FontSize="12" Margin="0,0,6,0"/>
+                                            <TextBlock Text="Size:" VerticalAlignment="Center" FontSize="12" Margin="0,0,6,0"/>
                                             <ComboBox x:Name="StudioFontSizeCombo" Width="82" SelectedIndex="2" Margin="0,0,14,0">
                                                 <ComboBoxItem Content="9 px" Tag="9"/>
                                                 <ComboBoxItem Content="11 px" Tag="11"/>
@@ -585,14 +585,14 @@
                                                 <ComboBoxItem Content="18 px" Tag="18"/>
                                                 <ComboBoxItem Content="24 px" Tag="24"/>
                                             </ComboBox>
-                                            <Button x:Name="StudioUndoBtn" Content="↶ Geri Al" ToolTip="Son çizim işlemini geri al (Ctrl+Z)" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" IsEnabled="False" Click="OnStudioUndoClick"/>
-                                            <Button Content="Temizle" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="OnStudioClearClick"/>
-                                            <Button Content="Ters Çevir" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="OnStudioInvertClick"/>
-                                            <Button Content="Aynala" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="OnStudioMirrorClick"/>
-                                            <Button Content="←" ToolTip="1 piksel sola kaydır" Style="{StaticResource SecondaryButton}" Padding="9,5" Margin="0,0,3,0" Click="OnStudioShiftLeftClick"/>
-                                            <Button Content="→" ToolTip="1 piksel sağa kaydır" Style="{StaticResource SecondaryButton}" Padding="9,5" Margin="0,0,3,0" Click="OnStudioShiftRightClick"/>
-                                            <Button Content="↑" ToolTip="1 piksel yukarı kaydır" Style="{StaticResource SecondaryButton}" Padding="9,5" Margin="0,0,3,0" Click="OnStudioShiftUpClick"/>
-                                            <Button Content="↓" ToolTip="1 piksel aşağı kaydır" Style="{StaticResource SecondaryButton}" Padding="9,5" Click="OnStudioShiftDownClick"/>
+                                            <Button x:Name="StudioUndoBtn" Content="↶ Undo" ToolTip="Undo last drawing action (Ctrl+Z)" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" IsEnabled="False" Click="OnStudioUndoClick"/>
+                                            <Button Content="Clear" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="OnStudioClearClick"/>
+                                            <Button Content="Invert" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="OnStudioInvertClick"/>
+                                            <Button Content="Mirror" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="OnStudioMirrorClick"/>
+                                            <Button Content="←" ToolTip="Shift 1 pixel left" Style="{StaticResource SecondaryButton}" Padding="9,5" Margin="0,0,3,0" Click="OnStudioShiftLeftClick"/>
+                                            <Button Content="→" ToolTip="Shift 1 pixel right" Style="{StaticResource SecondaryButton}" Padding="9,5" Margin="0,0,3,0" Click="OnStudioShiftRightClick"/>
+                                            <Button Content="↑" ToolTip="Shift 1 pixel up" Style="{StaticResource SecondaryButton}" Padding="9,5" Margin="0,0,3,0" Click="OnStudioShiftUpClick"/>
+                                            <Button Content="↓" ToolTip="Shift 1 pixel down" Style="{StaticResource SecondaryButton}" Padding="9,5" Click="OnStudioShiftDownClick"/>
                                         </WrapPanel>
                                     </Border>
 
@@ -623,22 +623,22 @@
                                         <WrapPanel VerticalAlignment="Center">
                                             <Button Content="◀" Style="{StaticResource SecondaryButton}" Padding="10,6" Margin="0,0,4,0" Click="OnStudioPrevFrameClick"/>
                                             <Border Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1" CornerRadius="9" Padding="12,6" Margin="0,0,4,0" VerticalAlignment="Center">
-                                                <TextBlock x:Name="StudioFrameInfoText" Text="Kare 1 / 1" FontSize="12" FontWeight="SemiBold"/>
+                                                <TextBlock x:Name="StudioFrameInfoText" Text="Frame 1 / 1" FontSize="12" FontWeight="SemiBold"/>
                                             </Border>
                                             <Button Content="▶" Style="{StaticResource SecondaryButton}" Padding="10,6" Margin="0,0,8,0" Click="OnStudioNextFrameClick"/>
-                                            <Button Content="+ Kare" ToolTip="Yeni boş animasyon karesi ekler" Style="{StaticResource SecondaryButton}" Margin="0,0,5,0" Click="OnStudioAddFrameClick"/>
-                                            <Button Content="Çoğalt" ToolTip="Mevcut kareyi kopyalar" Style="{StaticResource SecondaryButton}" Margin="0,0,5,0" Click="OnStudioDuplicateFrameClick"/>
-                                            <Button Content="Sil" Style="{StaticResource SecondaryButton}" Margin="0,0,14,0" Click="OnStudioDeleteFrameClick"/>
+                                            <Button Content="+ Frame" ToolTip="Add a new blank animation frame" Style="{StaticResource SecondaryButton}" Margin="0,0,5,0" Click="OnStudioAddFrameClick"/>
+                                            <Button Content="Duplicate" ToolTip="Duplicate the current frame" Style="{StaticResource SecondaryButton}" Margin="0,0,5,0" Click="OnStudioDuplicateFrameClick"/>
+                                            <Button Content="Delete" Style="{StaticResource SecondaryButton}" Margin="0,0,14,0" Click="OnStudioDeleteFrameClick"/>
 
-                                            <TextBlock Text="Kare Süresi:" ToolTip="Her karenin ekranda kalma süresi (düşük değer = daha hızlı animasyon)" VerticalAlignment="Center" FontSize="12" Margin="0,0,6,0"/>
+                                            <TextBlock Text="Frame Delay:" ToolTip="Duration each frame stays on screen (lower = faster animation)" VerticalAlignment="Center" FontSize="12" Margin="0,0,6,0"/>
                                             <Slider x:Name="StudioFpsDelaySlider" Width="95" Minimum="40" Maximum="600" Value="120" VerticalAlignment="Center" ValueChanged="OnStudioDelayChanged"/>
                                             <TextBlock x:Name="StudioDelayText" Text="120 ms" VerticalAlignment="Center" FontSize="11.5" Margin="7,0,0,0" Width="48"/>
                                         </WrapPanel>
 
                                         <WrapPanel Grid.Column="2" VerticalAlignment="Center">
-                                            <Button Content=".novaoled Aç" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="OnImportNovaOledClick"/>
-                                            <Button Content=".novaoled Kaydet" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="OnExportNovaOledClick"/>
-                                            <Button Content="OLED'de Oynat" Style="{StaticResource PrimaryButton}" Click="OnActivateStudioProjectClick"/>
+                                            <Button Content="Open .novaoled" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="OnImportNovaOledClick"/>
+                                            <Button Content="Save .novaoled" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="OnExportNovaOledClick"/>
+                                            <Button Content="Play on OLED" Style="{StaticResource PrimaryButton}" Click="OnActivateStudioProjectClick"/>
                                         </WrapPanel>
                                     </Grid>
                                 </StackPanel>
@@ -648,48 +648,48 @@
 
                     <!-- ==================== PAGE 3: GALLERY & GIF / IMAGE LOADER ==================== -->
                     <StackPanel x:Name="Page3Gallery" Visibility="Collapsed">
-                        <TextBlock Text="HAZIR ANİMASYON GALERİSİ (TEK TIKLA AKTİFLEŞTİR)" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="4,0,0,9"/>
+                        <TextBlock Text="BUILT-IN ANIMATION GALLERY (ONE-CLICK ACTIVATE)" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="4,0,0,9"/>
 
                         <UniformGrid Columns="3" Margin="0,0,0,14">
                             <Button Style="{StaticResource SecondaryButton}" Margin="0,0,10,10" Padding="15,13" Tag="AlfaRomeo" Click="OnGalleryPresetClick">
                                 <StackPanel>
                                     <TextBlock Text="Alfa Romeo 147 • Scudetto" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="İkonik Scudetto V-ızgara, akan hız çizgileri, Cuore Sportivo ve canlı saat." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    <TextBlock Text="Iconic Scudetto V-grille, moving speed lines, Cuore Sportivo, and live clock." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Button>
 
                             <Button Style="{StaticResource SecondaryButton}" Margin="0,0,10,10" Padding="15,13" Tag="RetroCassette" Click="OnGalleryPresetClick">
                                 <StackPanel>
-                                    <TextBlock Text="Retro Kaset Çalar" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="Dönen çift kaset makarası ve çalan şarkı başlığı veya canlı saat etiketi." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    <TextBlock Text="Retro Cassette Deck" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="Spinning dual tape reels with the active track title or live clock label." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Button>
 
                             <Button Style="{StaticResource SecondaryButton}" Margin="0,0,0,10" Padding="15,13" Tag="StarWarp" Click="OnGalleryPresetClick">
                                 <StackPanel>
-                                    <TextBlock Text="3B Yıldız Geçidi (Warp)" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="Merkezden dışa akan uzay yıldızları ve orta saat (sabit izleri tamamen gizler)." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    <TextBlock Text="3D Star Warp" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="Radiating starfield with a centered clock (helps mask existing burn-in)." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Button>
 
                             <Button Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" Padding="15,13" Tag="MatrixRain" Click="OnGalleryPresetClick">
                                 <StackPanel>
-                                    <TextBlock Text="Dijital Piksel Yağmuru" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="Yukarıdan akan Matrix veri damlaları ve merkezde çerçeveli canlı dijital saat." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    <TextBlock Text="Digital Pixel Rain" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="Falling Matrix data drops with a framed live digital clock in the center." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Button>
 
                             <Button Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" Padding="15,13" Tag="CyberHud" Click="OnGalleryPresetClick">
                                 <StackPanel>
-                                    <TextBlock Text="Siber Komuta HUD" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="Köşe nişangah çerçevesi, hareketli tarama radarı, saat ve tam tarih paneli." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    <TextBlock Text="Cyber Command HUD" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="Corner crosshair frame, moving radar scanline, clock, and full date panel." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Button>
 
                             <Button Style="{StaticResource SecondaryButton}" Margin="0,0,0,0" Padding="15,13" Tag="MinimalZen" Click="OnGalleryPresetClick">
                                 <StackPanel>
-                                    <TextBlock Text="Minimal Gece Koruma" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="Yalnızca %3 aktif beyaz piksel kullanan, ekranda yavaşça süzülen gece saati." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    <TextBlock Text="Minimal Night Guard" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="Drifting night clock lighting only ~3% of pixels for maximum OLED safety." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Button>
                         </UniformGrid>
@@ -698,14 +698,14 @@
                             <Grid>
                                 <Border Height="1" VerticalAlignment="Top" Margin="12,-16,12,0" Background="{DynamicResource GlassTopSheenBrush}" IsHitTestVisible="False"/>
                                 <StackPanel>
-                                    <TextBlock Text="ÖZEL HAREKETLİ GIF VEYA RESİM YÜKLEYİCİ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}" Margin="0,0,0,9"/>
+                                    <TextBlock Text="CUSTOM ANIMATED GIF &amp; IMAGE LOADER" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}" Margin="0,0,0,9"/>
 
                                     <WrapPanel Margin="0,0,0,9">
-                                        <Button Content="Bilgisayardan GIF / Resim Seç..." Style="{StaticResource PrimaryButton}" Margin="0,0,10,0" Click="OnPickImageClick"/>
-                                        <Button Content="Seçili Görseli Piksel Stüdyosuna Aktar (Düzenle)" Style="{StaticResource SecondaryButton}" Click="OnSendImageToStudioClick"/>
+                                        <Button Content="Choose GIF / Image from PC..." Style="{StaticResource PrimaryButton}" Margin="0,0,10,0" Click="OnPickImageClick"/>
+                                        <Button Content="Send Selected Image to Pixel Studio (Edit)" Style="{StaticResource SecondaryButton}" Click="OnSendImageToStudioClick"/>
                                     </WrapPanel>
 
-                                    <TextBlock x:Name="SelectedFileText" Text="Henüz dışarıdan bir GIF veya görsel seçilmedi." FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,12" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="SelectedFileText" Text="No external GIF or image selected yet." FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,12" TextTrimming="CharacterEllipsis"/>
 
                                     <Grid Margin="0,0,0,10">
                                         <Grid.ColumnDefinitions>
@@ -715,19 +715,19 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
 
-                                        <TextBlock Text="Kontrast Eşiği:" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Margin="0,0,10,0"/>
+                                        <TextBlock Text="Threshold:" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Margin="0,0,10,0"/>
                                         <Slider x:Name="ThresholdSlider" Grid.Column="1" Minimum="20" Maximum="235" Value="128" VerticalAlignment="Center" ValueChanged="OnThresholdChanged"/>
                                         <TextBlock x:Name="ThresholdValueText" Grid.Column="2" Text="128" VerticalAlignment="Center" Margin="10,0,0,0" FontSize="12" FontWeight="Bold"/>
 
                                         <WrapPanel Grid.Column="3" VerticalAlignment="Center">
-                                            <CheckBox x:Name="DitherCheck" Content="Dithering (Tonlama)" Margin="0,0,16,0" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
-                                            <CheckBox x:Name="InvertCheck" Content="Ters Çevir" Margin="0,0,16,0" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
-                                            <CheckBox x:Name="StretchCheck" Content="Tam Doldur" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                                            <CheckBox x:Name="DitherCheck" Content="Dithering" Margin="0,0,16,0" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                                            <CheckBox x:Name="InvertCheck" Content="Invert" Margin="0,0,16,0" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                                            <CheckBox x:Name="StretchCheck" Content="Stretch to Fit" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
                                         </WrapPanel>
                                     </Grid>
 
                                     <Border Background="{DynamicResource InfoBannerBgBrush}" BorderBrush="{DynamicResource InfoBannerBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="12,9">
-                                        <TextBlock Text="İpucu: 'Kontrast Eşiği' hangi tonların beyaz görüneceğini belirler (düşük = daha parlak). 'Dithering' fotoğraflardaki gri tonları noktalı desenle yumuşatır. Arka planı beyaz bir logo yüklediyseniz 'Ters Çevir' ile siyah zemine çevirebilirsiniz."
+                                        <TextBlock Text="Tip: 'Threshold' controls which tones appear white (lower = brighter). 'Dithering' softens gray shades in photos with dot patterns. If you load a logo on a white background, enable 'Invert' to flip it onto black."
                                                    FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"/>
                                     </Border>
                                 </StackPanel>
@@ -740,8 +740,8 @@
                         <UniformGrid Columns="4" Margin="0,0,0,12">
                             <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1.25" CornerRadius="16" Padding="14,12" Margin="0,0,6,0">
                                 <StackPanel>
-                                    <TextBlock x:Name="CardCpuModelText" Text="İŞLEMCİ (CPU)" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
-                                    <TextBlock x:Name="CardCpuText" Text="%0" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}" Margin="0,4,0,6"/>
+                                    <TextBlock x:Name="CardCpuModelText" Text="PROCESSOR (CPU)" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="CardCpuText" Text="0%" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}" Margin="0,4,0,6"/>
                                     <ProgressBar x:Name="CardCpuBar" Height="5" Maximum="100" Value="0" Background="{DynamicResource SliderTrackBgBrush}" Foreground="{DynamicResource AccentSecondaryBrush}" BorderThickness="0" Margin="0,0,0,6"/>
                                     <TextBlock x:Name="CardCpuSourceText" Text="Windows Kernel API" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
@@ -749,8 +749,8 @@
 
                             <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1.25" CornerRadius="16" Padding="14,12" Margin="3,0,3,0">
                                 <StackPanel>
-                                    <TextBlock x:Name="CardGpuHeaderText" Text="EKRAN KARTI (GPU)" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
-                                    <TextBlock x:Name="CardGpuText" Text="%0" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,4,0,6"/>
+                                    <TextBlock x:Name="CardGpuHeaderText" Text="GRAPHICS (GPU)" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="CardGpuText" Text="0%" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,4,0,6"/>
                                     <ProgressBar x:Name="CardGpuBar" Height="5" Maximum="100" Value="0" Background="{DynamicResource SliderTrackBgBrush}" Foreground="{DynamicResource AccentPrimaryBrush}" BorderThickness="0" Margin="0,0,0,6"/>
                                     <TextBlock x:Name="CardGpuSourceText" Text="NVIDIA nvml.dll" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
@@ -758,8 +758,8 @@
 
                             <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1.25" CornerRadius="16" Padding="14,12" Margin="3,0,3,0">
                                 <StackPanel>
-                                    <TextBlock Text="SİSTEM BELLEĞİ (RAM)" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
-                                    <TextBlock x:Name="CardRamText" Text="%0" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}" Margin="0,6,0,7" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="SYSTEM MEMORY (RAM)" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
+                                    <TextBlock x:Name="CardRamText" Text="0%" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}" Margin="0,6,0,7" TextTrimming="CharacterEllipsis"/>
                                     <ProgressBar x:Name="CardRamBar" Height="5" Maximum="100" Value="0" Background="{DynamicResource SliderTrackBgBrush}" Foreground="{DynamicResource AccentSecondaryBrush}" BorderThickness="0" Margin="0,0,0,6"/>
                                     <TextBlock Text="Windows GlobalMemoryStatusEx" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
@@ -767,10 +767,10 @@
 
                             <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1.25" CornerRadius="16" Padding="14,12" Margin="6,0,0,0">
                                 <StackPanel>
-                                    <TextBlock Text="CANLI AĞ TRAFİĞİ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
+                                    <TextBlock Text="LIVE NETWORK TRAFFIC" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
                                     <TextBlock x:Name="CardNetText" Text="↓ 0 KB/s" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource AccentGreenBrush}" Margin="0,8,0,8" TextTrimming="CharacterEllipsis"/>
                                     <Border Height="5" CornerRadius="2.5" Background="{DynamicResource SliderTrackBgBrush}" Margin="0,0,0,6"/>
-                                    <TextBlock Text="Aktif Ethernet / Wi-Fi (IPv4)" FontSize="10" Foreground="{DynamicResource TextMutedBrush}"/>
+                                    <TextBlock Text="Active Ethernet / Wi-Fi (IPv4)" FontSize="10" Foreground="{DynamicResource TextMutedBrush}"/>
                                 </StackPanel>
                             </Border>
                         </UniformGrid>
@@ -784,15 +784,15 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Margin="0,0,14,0">
-                                        <TextBlock Text="OLED DONANIM EKRANI GÖRÜNÜMÜ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
-                                        <TextBlock Text="Tüm rakamlar uzaktan net okunması için 2 kat büyütülmüş özel piksel fontuyla çizilir." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,8"/>
+                                        <TextBlock Text="OLED HARDWARE MONITOR LAYOUT" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                        <TextBlock Text="All digits are rendered with a 2× custom pixel font for sharp readability from a distance." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,8"/>
                                         <ComboBox x:Name="HardwareStyleCombo" SelectionChanged="OnSettingsChanged">
-                                            <ComboBoxItem Content="Dev İkili Oyuncu Ekranı (Büyük CPU % ve GPU % + °C — Önerilen)"/>
-                                            <ComboBoxItem Content="4 Saniyede Bir Dönüşümlü Dev Tam Ekran Kartlar (Sıfır Sabit İz!)"/>
-                                            <ComboBoxItem Content="Geniş 3 Satırlı Net Liste (CPU / GPU / RAM)"/>
+                                            <ComboBoxItem Content="Dual Gamer Columns (Large CPU % and GPU % + °C — Recommended)"/>
+                                            <ComboBoxItem Content="Auto-Cycling Full-Screen Cards (Every 4s — Zero Static Marks!)"/>
+                                            <ComboBoxItem Content="Spacious 3-Row List (CPU / GPU / RAM)"/>
                                         </ComboBox>
                                     </StackPanel>
-                                    <Button Grid.Column="1" Content="OLED'de Donanım Ekranını Aç" Style="{StaticResource PrimaryButton}" VerticalAlignment="Bottom" Click="OnActivateHardwareModeClick"/>
+                                    <Button Grid.Column="1" Content="Show Hardware Monitor on OLED" Style="{StaticResource PrimaryButton}" VerticalAlignment="Bottom" Click="OnActivateHardwareModeClick"/>
                                 </Grid>
                             </Grid>
                         </Border>
@@ -807,11 +807,11 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel>
-                                            <TextBlock Text="OYUN &amp; UYGULAMA BAZLI OTOMATİK PROFİLLER" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}"/>
-                                            <TextBlock Text="İşaretlediğiniz oyun açıkken OLED otomatik olarak seçilen moda geçer, oyun kapanınca normal modunuza döner."
+                                            <TextBlock Text="GAME &amp; APP AUTO-PROFILES" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}"/>
+                                            <TextBlock Text="Automatically switches the OLED to the chosen mode while an enabled game is running, then restores your normal mode on exit."
                                                        FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <CheckBox x:Name="EnableGameProfilesCheck" Grid.Column="1" Content="Otomatik Profiller Aktif" VerticalAlignment="Center" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                                        <CheckBox x:Name="EnableGameProfilesCheck" Grid.Column="1" Content="Auto-Profiles Active" VerticalAlignment="Center" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
                                     </Grid>
 
                                     <Border Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1" CornerRadius="12" Padding="10,8" Margin="0,0,0,10">
@@ -823,16 +823,16 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox x:Name="NewRuleProcBox" Text="gta5" ToolTip="Oyun işlem adı (.exe yazmadan)" Margin="0,0,6,0"/>
-                                            <TextBox x:Name="NewRuleLabelBox" Grid.Column="1" Text="GTA V" ToolTip="Listede görünecek isim" Margin="0,0,6,0"/>
+                                            <TextBox x:Name="NewRuleProcBox" Text="gta5" ToolTip="Game process name (without .exe)" Margin="0,0,6,0"/>
+                                            <TextBox x:Name="NewRuleLabelBox" Grid.Column="1" Text="GTA V" ToolTip="Display name shown in the list" Margin="0,0,6,0"/>
                                             <ComboBox x:Name="NewRuleActionCombo" Grid.Column="2" SelectedIndex="0" Margin="0,0,6,0">
-                                                <ComboBoxItem Content="Dev Donanım Monitörüne Geç"/>
-                                                <ComboBoxItem Content="Canlı Ses Visualizer Aç"/>
-                                                <ComboBoxItem Content="OLED Ekranı Tamamen Karart"/>
-                                                <ComboBoxItem Content="Sadece Saat Göster"/>
+                                                <ComboBoxItem Content="Switch to Hardware Monitor"/>
+                                                <ComboBoxItem Content="Open Live Audio Visualizer"/>
+                                                <ComboBoxItem Content="Blank OLED Screen Completely"/>
+                                                <ComboBoxItem Content="Show Clock Only"/>
                                             </ComboBox>
-                                            <Button Grid.Column="3" Content="Açık Program Seç" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="OnPickRunningAppClick"/>
-                                            <Button Grid.Column="4" Content="+ Ekle" Style="{StaticResource PrimaryButton}" Click="OnAddGameRuleClick"/>
+                                            <Button Grid.Column="3" Content="Pick Running App" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="OnPickRunningAppClick"/>
+                                            <Button Grid.Column="4" Content="+ Add" Style="{StaticResource PrimaryButton}" Click="OnAddGameRuleClick"/>
                                         </Grid>
                                     </Border>
 
@@ -854,15 +854,15 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="ARAYÜZ GÖRÜNÜM STİLİ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
-                                        <TextBlock Text="Animasyonlu sıvı cam (Koyu / Açık) veya yedeklenen klasik temalar arasında tek tıkla geçiş yapabilirsiniz."
+                                        <TextBlock Text="INTERFACE THEME" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                        <TextBlock Text="Switch with one click between animated Liquid Glass (Dark / Light) and Classic themes."
                                                    FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0"/>
                                     </StackPanel>
                                     <WrapPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <RadioButton x:Name="ThemePillLiquidDark" Content="Liquid Koyu" GroupName="StudioThemeChoice" Style="{StaticResource ToolPillRadio}" Tag="0" Checked="OnThemePillChecked"/>
-                                        <RadioButton x:Name="ThemePillLiquidLight" Content="Liquid Açık" GroupName="StudioThemeChoice" Style="{StaticResource ToolPillRadio}" Tag="1" Checked="OnThemePillChecked"/>
-                                        <RadioButton x:Name="ThemePillClassicDark" Content="Klasik Koyu" GroupName="StudioThemeChoice" Style="{StaticResource ToolPillRadio}" Tag="2" Checked="OnThemePillChecked"/>
-                                        <RadioButton x:Name="ThemePillClassicLight" Content="Klasik Açık" GroupName="StudioThemeChoice" Style="{StaticResource ToolPillRadio}" Tag="3" Checked="OnThemePillChecked"/>
+                                        <RadioButton x:Name="ThemePillLiquidDark" Content="Liquid Dark" GroupName="StudioThemeChoice" Style="{StaticResource ToolPillRadio}" Tag="0" Checked="OnThemePillChecked"/>
+                                        <RadioButton x:Name="ThemePillLiquidLight" Content="Liquid Light" GroupName="StudioThemeChoice" Style="{StaticResource ToolPillRadio}" Tag="1" Checked="OnThemePillChecked"/>
+                                        <RadioButton x:Name="ThemePillClassicDark" Content="Classic Dark" GroupName="StudioThemeChoice" Style="{StaticResource ToolPillRadio}" Tag="2" Checked="OnThemePillChecked"/>
+                                        <RadioButton x:Name="ThemePillClassicLight" Content="Classic Light" GroupName="StudioThemeChoice" Style="{StaticResource ToolPillRadio}" Tag="3" Checked="OnThemePillChecked"/>
                                     </WrapPanel>
                                 </Grid>
                             </Grid>
@@ -873,7 +873,7 @@
                             <Grid>
                                 <Border Height="1" VerticalAlignment="Top" Margin="12,-16,12,0" Background="{DynamicResource GlassTopSheenBrush}" IsHitTestVisible="False"/>
                                 <StackPanel>
-                                    <TextBlock Text="OLED YANMA (BURN-IN) KORUMA MOTORU &amp; SİSTEM AYARLARI" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentGreenBrush}" Margin="0,0,0,12"/>
+                                    <TextBlock Text="OLED BURN-IN PROTECTION ENGINE &amp; SYSTEM SETTINGS" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentGreenBrush}" Margin="0,0,0,12"/>
 
                                     <Grid Margin="0,0,0,14">
                                         <Grid.ColumnDefinitions>
@@ -884,45 +884,45 @@
 
                                         <StackPanel Margin="0,0,14,0">
                                             <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="OLED Parlaklığı: " FontSize="12" FontWeight="SemiBold"/>
-                                                <TextBlock x:Name="BrightnessValueText" Text="2 / 10 (Önerilen)" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}"/>
+                                                <TextBlock Text="OLED Brightness: " FontSize="12" FontWeight="SemiBold"/>
+                                                <TextBlock x:Name="BrightnessValueText" Text="2 / 10 (Recommended)" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}"/>
                                             </StackPanel>
-                                            <TextBlock Text="1–3 arası organik piksellerin ömrünü yıllarca uzatır." FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,5"/>
+                                            <TextBlock Text="Levels 1–3 significantly extend organic pixel lifespan." FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,5"/>
                                             <Slider x:Name="BrightnessSlider" Minimum="1" Maximum="10" Value="2" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="OnBrightnessChanged"/>
                                         </StackPanel>
 
                                         <StackPanel Grid.Column="1" Margin="8,0,8,0">
-                                            <TextBlock Text="Piksel Gezdirme (Orbit):" FontSize="12" FontWeight="SemiBold"/>
-                                            <TextBlock Text="40 sn'de bir görüntüyü 1-3 px gezdirip izi önler." FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,5"/>
+                                            <TextBlock Text="Pixel Shift (Orbit):" FontSize="12" FontWeight="SemiBold"/>
+                                            <TextBlock Text="Moves the image 1–3 px every 40s to prevent static wear." FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,5"/>
                                             <ComboBox x:Name="PixelShiftCombo" SelectionChanged="OnSettingsChanged">
-                                                <ComboBoxItem Content="Kapalı"/>
-                                                <ComboBoxItem Content="Hafif (±1 piksel)"/>
-                                                <ComboBoxItem Content="Orta (±2 piksel - Önerilen)"/>
-                                                <ComboBoxItem Content="Güçlü (±3 piksel)"/>
+                                                <ComboBoxItem Content="Off"/>
+                                                <ComboBoxItem Content="Low (±1 pixel)"/>
+                                                <ComboBoxItem Content="Medium (±2 pixels — Recommended)"/>
+                                                <ComboBoxItem Content="High (±3 pixels)"/>
                                             </ComboBox>
                                         </StackPanel>
 
                                         <StackPanel Grid.Column="2" Margin="14,0,0,0">
-                                            <TextBlock Text="PC Boştayken Kapat:" FontSize="12" FontWeight="SemiBold"/>
-                                            <TextBlock Text="Klavye/fare kullanılmazsa OLED'i %0 kapatır." FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,5"/>
+                                            <TextBlock Text="Blank Screen When PC Idle:" FontSize="12" FontWeight="SemiBold"/>
+                                            <TextBlock Text="Turns OLED 100% off when keyboard/mouse are idle." FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,5"/>
                                             <ComboBox x:Name="IdleTimeoutCombo" SelectionChanged="OnSettingsChanged">
-                                                <ComboBoxItem Content="Kapalı" Tag="0"/>
-                                                <ComboBoxItem Content="1 Dakika Sonra" Tag="1"/>
-                                                <ComboBoxItem Content="3 Dakika Sonra (Önerilen)" Tag="3"/>
-                                                <ComboBoxItem Content="5 Dakika Sonra" Tag="5"/>
-                                                <ComboBoxItem Content="10 Dakika Sonra" Tag="10"/>
-                                                <ComboBoxItem Content="15 Dakika Sonra" Tag="15"/>
+                                                <ComboBoxItem Content="Off" Tag="0"/>
+                                                <ComboBoxItem Content="After 1 Minute" Tag="1"/>
+                                                <ComboBoxItem Content="After 3 Minutes (Recommended)" Tag="3"/>
+                                                <ComboBoxItem Content="After 5 Minutes" Tag="5"/>
+                                                <ComboBoxItem Content="After 10 Minutes" Tag="10"/>
+                                                <ComboBoxItem Content="After 15 Minutes" Tag="15"/>
                                             </ComboBox>
                                         </StackPanel>
                                     </Grid>
 
                                     <UniformGrid Columns="2" Margin="0,0,0,10">
-                                        <CheckBox x:Name="BlankOnLockCheck" Content="Windows kilitlendiğinde (Win+L) ekranı kapat" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
-                                        <CheckBox x:Name="PeriodicRestCheck" Content="Her 30 dakikada bir 5 sn pikselleri siyah dinlendir" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
-                                        <CheckBox x:Name="LimitBrightCheck" Content="Aşırı parlak beyaz blokları dama deseniyle yumuşat" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
-                                        <CheckBox x:Name="AllowKnobCheck" Content="Ses tekerleği çevrilirken 2.5 sn stok menüye yol ver" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
-                                        <CheckBox x:Name="TrayOnCloseCheck" Content="Kapat (✕) tuşuna basınca saatin yanına küçült" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
-                                        <CheckBox x:Name="AutoStartCheck" Content="Windows açılışında arka planda otomatik başlat" Checked="OnAutoStartChanged" Unchecked="OnAutoStartChanged"/>
+                                        <CheckBox x:Name="BlankOnLockCheck" Content="Blank OLED when Windows is locked (Win+L)" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                                        <CheckBox x:Name="PeriodicRestCheck" Content="Rest pixels pure black for 5s every 30 minutes" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                                        <CheckBox x:Name="LimitBrightCheck" Content="Soften large bright white blocks with checkerboard" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                                        <CheckBox x:Name="AllowKnobCheck" Content="Yield 2.5s to stock menu when volume wheel turns" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                                        <CheckBox x:Name="TrayOnCloseCheck" Content="Minimize to system tray when pressing Close (✕)" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                                        <CheckBox x:Name="AutoStartCheck" Content="Start minimized automatically with Windows" Checked="OnAutoStartChanged" Unchecked="OnAutoStartChanged"/>
                                     </UniformGrid>
 
                                     <Grid Margin="0,4,0,0">
@@ -930,10 +930,10 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="300"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Text="Uygulamadan tamamen çıkarken OLED ekran:" VerticalAlignment="Center" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                        <TextBlock Text="When exiting the app completely:" VerticalAlignment="Center" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,12,0"/>
                                         <ComboBox x:Name="QuitActionCombo" Grid.Column="1" SelectionChanged="OnSettingsChanged">
-                                            <ComboBoxItem Content="Tamamen Siyah Bırak (Maksimum Koruma)"/>
-                                            <ComboBoxItem Content="Orijinal SteelSeries Menüsüne Döndür"/>
+                                            <ComboBoxItem Content="Leave Screen Pure Black (Max Protection)"/>
+                                            <ComboBoxItem Content="Return to Original SteelSeries Menu"/>
                                         </ComboBox>
                                     </Grid>
                                 </StackPanel>
@@ -945,13 +945,13 @@
                             <Grid>
                                 <Border Height="1" VerticalAlignment="Top" Margin="12,-16,12,0" Background="{DynamicResource GlassTopSheenBrush}" IsHitTestVisible="False"/>
                                 <StackPanel>
-                                    <TextBlock Text="ESKİ DAİRE İZİ / HAYALET GÖRÜNTÜ (IMAGE RETENTION) BAKIM ARACI" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}" Margin="0,0,0,6"/>
-                                    <TextBlock Text="SteelSeries'in kendi arayüzündeki sabit yuvarlak ses halkası aylarca aynı pikselleri yaktığı için beyaz zeminlerde hafif bir halka ton farkı fark edebilirsiniz. Bu aracın ince dikey taraması geçici piksel hafızasını yumuşatmaya yardımcı olur; düşük parlaklık (1–3) ve siyah ağırlıklı modlarımız ise izin ilerlemesini tamamen durdurur."
+                                    <TextBlock Text="IMAGE RETENTION / BURN-IN MAINTENANCE SWEEPER" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}" Margin="0,0,0,6"/>
+                                    <TextBlock Text="Because SteelSeries' stock UI lights the same circular volume ring for months, faint ring marks can appear on bright areas. This moving vertical sweep helps ease temporary image retention, while low brightness (1–3) and dark modes prevent further burn-in."
                                                FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
 
                                     <WrapPanel>
-                                        <Button x:Name="SweeperBtn" Content="Piksel Süpürücü / Yenileyici Başlat" Style="{StaticResource PrimaryButton}" Margin="0,0,10,0" Click="OnTogglePixelSweeperClick"/>
-                                        <Button Content="Şimdi Tam Siyah Dinlendir" Style="{StaticResource SecondaryButton}" Click="OnBlankNowClick"/>
+                                        <Button x:Name="SweeperBtn" Content="Start Pixel Sweeper / Refresher" Style="{StaticResource PrimaryButton}" Margin="0,0,10,0" Click="OnTogglePixelSweeperClick"/>
+                                        <Button Content="Blank Pure Black Now" Style="{StaticResource SecondaryButton}" Click="OnBlankNowClick"/>
                                     </WrapPanel>
                                 </StackPanel>
                             </Grid>

@@ -49,7 +49,7 @@ public sealed class MediaSessionService
                         SourceCategoryId: "Soundpad",
                         SourceBadge: "SOUNDPAD",
                         Title: clipTitle,
-                        Artist: "Anlık Ses Efekti",
+                        Artist: "Instant Sound Effect",
                         IsPlaying: true,
                         Position: TimeSpan.Zero,
                         Duration: TimeSpan.Zero));
@@ -164,11 +164,11 @@ public sealed class MediaSessionService
             if (hasYtWindow)
                 return ("OtherMedia", "YOUTUBE");
 
-            return ("OtherMedia", "TARAYICI");
+            return ("OtherMedia", "BROWSER");
         }
 
         string cleanName = appId.Split('!', '\\', '/')[0].Replace(".exe", "", StringComparison.OrdinalIgnoreCase).ToUpperInvariant();
-        if (string.IsNullOrWhiteSpace(cleanName)) cleanName = "MEDYA";
+        if (string.IsNullOrWhiteSpace(cleanName)) cleanName = "MEDIA";
         if (cleanName.Length > 11) cleanName = cleanName[..11];
         return ("OtherMedia", cleanName);
     }
@@ -176,7 +176,7 @@ public sealed class MediaSessionService
     private static string ExtractSoundpadClipTitle(string windowTitle)
     {
         if (string.IsNullOrWhiteSpace(windowTitle))
-            return "Ses Efekti Çalıyor";
+            return "Playing Sound Effect";
 
         // Soundpad window title often formats as "Soundpad - ClipName" or "Soundpad"
         int dashIdx = windowTitle.IndexOf('-');
@@ -186,7 +186,7 @@ public sealed class MediaSessionService
             if (!string.IsNullOrWhiteSpace(sub))
                 return sub;
         }
-        return "Soundpad Ses Efekti";
+        return "Soundpad Sound Effect";
     }
 
     private static (TimeSpan Pos, TimeSpan Dur) ReadTimeline(GlobalSystemMediaTransportControlsSession s, bool isPlaying)
