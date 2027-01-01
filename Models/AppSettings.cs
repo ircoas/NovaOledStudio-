@@ -137,11 +137,11 @@ public sealed class AppSettings
 
     public static List<MediaSourcePriorityItem> CreateDefaultMediaPriorities() => new()
     {
-        new() { Id = "Soundpad", Name = "Soundpad (Anlık Ses Efektleri)", Enabled = true },
+        new() { Id = "Soundpad", Name = "Soundpad (Instant Sound Effects)", Enabled = true },
         new() { Id = "Spotify", Name = "Spotify", Enabled = true },
-        new() { Id = "YouTubeMusic", Name = "YouTube Music (Uygulama & Tarayıcı)", Enabled = true },
+        new() { Id = "YouTubeMusic", Name = "YouTube Music (App & Browser)", Enabled = true },
         new() { Id = "AppleMusic", Name = "Apple Music / iTunes", Enabled = true },
-        new() { Id = "OtherMedia", Name = "Diğer Tarayıcı & Medya Oynatıcılar", Enabled = true }
+        new() { Id = "OtherMedia", Name = "Other Browsers & Media Players", Enabled = true }
     };
 
     public static List<GameAutoProfileRule> CreateDefaultGameProfiles() => new()

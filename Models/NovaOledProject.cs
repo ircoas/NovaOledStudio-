@@ -9,16 +9,16 @@ namespace NovaOledStudio.Models;
 public sealed class NovaOledProjectDto
 {
     public string Format { get; set; } = "NovaOledStudio.v1";
-    public string Title { get; set; } = "Yeni Tasarım";
-    public string Author { get; set; } = "Topluluk";
+    public string Title { get; set; } = "New Design";
+    public string Author { get; set; } = "Community";
     public int FrameDelayMs { get; set; } = 120;
     public List<string> FramesBase64 { get; set; } = new();
 }
 
 public sealed class NovaOledProject
 {
-    public string Title { get; set; } = "Yeni Piksel Tasarımı";
-    public string Author { get; set; } = "Topluluk";
+    public string Title { get; set; } = "New Pixel Design";
+    public string Author { get; set; } = "Community";
     public int FrameDelayMs { get; set; } = 120;
     public List<OledBitmap> Frames { get; } = new();
 
@@ -37,7 +37,7 @@ public sealed class NovaOledProject
         var bmp = new OledBitmap();
         bmp.DrawRect(2, 2, 124, 60, true);
         var title = OledBitmap.RenderTextBitmap("NOVA STUDIO", "Segoe UI", 13f, FontStyle.Bold);
-        var sub = OledBitmap.RenderTextBitmap("128x64 PİKSEL ÇİZİM", "Segoe UI", 9.5f, FontStyle.Regular);
+        var sub = OledBitmap.RenderTextBitmap("128x64 PIXEL CANVAS", "Segoe UI", 9.5f, FontStyle.Regular);
         bmp.Blit(title, (128 - title.Width) / 2, 14);
         bmp.Blit(sub, (128 - sub.Width) / 2, 36);
         return bmp;
@@ -63,8 +63,8 @@ public sealed class NovaOledProject
     {
         var dto = new NovaOledProjectDto
         {
-            Title = string.IsNullOrWhiteSpace(Title) ? "Tasarım" : Title.Trim(),
-            Author = string.IsNullOrWhiteSpace(Author) ? "Topluluk" : Author.Trim(),
+            Title = string.IsNullOrWhiteSpace(Title) ? "Design" : Title.Trim(),
+            Author = string.IsNullOrWhiteSpace(Author) ? "Community" : Author.Trim(),
             FrameDelayMs = Math.Clamp(FrameDelayMs, 35, 3000),
             FramesBase64 = Frames.Select(f => Convert.ToBase64String(f.ToRowMajorMsbBytes())).ToList()
         };
@@ -77,12 +77,12 @@ public sealed class NovaOledProject
     {
         string json = File.ReadAllText(path);
         var dto = JsonSerializer.Deserialize<NovaOledProjectDto>(json)
-                  ?? throw new InvalidDataException("Geçersiz .novaoled dosyası.");
+                  ?? throw new InvalidDataException("Invalid .novaoled file.");
 
         var proj = new NovaOledProject
         {
-            Title = dto.Title ?? "Tasarım",
-            Author = dto.Author ?? "Topluluk",
+            Title = dto.Title ?? "Design",
+            Author = dto.Author ?? "Community",
             FrameDelayMs = Math.Clamp(dto.FrameDelayMs, 35, 3000)
         };
         proj.Frames.Clear();

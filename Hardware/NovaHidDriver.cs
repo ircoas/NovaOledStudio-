@@ -26,7 +26,7 @@ public sealed class NovaHidDriver : IDisposable
     private DateTime _lastForcedRefreshUtc = DateTime.MinValue;
 
     public bool IsConnected { get; private set; }
-    public string ConnectedDeviceName { get; private set; } = "Aranıyor...";
+    public string ConnectedDeviceName { get; private set; } = "Searching...";
     public DateTime LastKnobActivityUtc { get; private set; } = DateTime.MinValue;
     public int? LastHardwareVolume { get; private set; }
 
@@ -296,7 +296,7 @@ public sealed class NovaHidDriver : IDisposable
     private void DisconnectInternal()
     {
         IsConnected = false;
-        ConnectedDeviceName = "Bağlı Değil";
+        ConnectedDeviceName = "Disconnected";
         _lastSentFrame = null;
 
         try { _listenerCts?.Cancel(); } catch { }

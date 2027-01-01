@@ -8,7 +8,7 @@ namespace NovaOledStudio.Rendering;
 
 public sealed class ScreenComposer
 {
-    private static readonly CultureInfo TrCulture = new("tr-TR");
+    private static readonly CultureInfo UiCulture = new("en-US");
 
     private readonly CustomAnimationLoader _animLoader = new();
     private readonly Dictionary<string, (OledBitmap Bmp, DateTime CreatedUtc)> _textCache = new();
@@ -70,7 +70,7 @@ public sealed class ScreenComposer
 
         if (IsPixelSweeperActive)
         {
-            activeSummary = "OLED Piksel Yenileyici / İz Yumuşatıcı Çalışıyor...";
+            activeSummary = "OLED Pixel Refresher / Retention Sweeper Running...";
             return RenderPixelSweeperFrame(dt);
         }
 
@@ -80,10 +80,10 @@ public sealed class ScreenComposer
             return new OledBitmap();
         }
 
-        // If user is actively painting on the Pixel Studio canvas with "Canlı Göster" toggled
+        // If user is actively painting on the Pixel Studio canvas with "Mirror Live" toggled
         if (isStudioLivePreviewForced && activeStudioEditorFrame is not null)
         {
-            activeSummary = $"Piksel Stüdyosu Canlı Çizim: {StudioProject.Title}";
+            activeSummary = $"Pixel Studio Live Draw: {StudioProject.Title}";
             var (sx0, sy0) = burnInGuard.GetCurrentPixelOffset(settings.PixelShift);
             return activeStudioEditorFrame.Shifted(sx0, sy0);
         }
@@ -92,24 +92,24 @@ public sealed class ScreenComposer
         var activeGameRule = gameWatcher.EvaluateActiveRule(settings);
         if (activeGameRule is not null)
         {
-            string rulePrefix = $"Oyun Profili ({activeGameRule.DisplayLabel})";
+            string rulePrefix = $"Game Profile ({activeGameRule.DisplayLabel})";
             switch (activeGameRule.Action)
             {
                 case GameProfileAction.BlankScreen:
-                    activeSummary = $"{rulePrefix} → Ekran Karartıldı";
+                    activeSummary = $"{rulePrefix} → Screen Blanked";
                     return new OledBitmap();
                 case GameProfileAction.HardwareMonitor:
                     stats.SampleIfDue();
                     var hwFrame = RenderHardwareScreen(settings, stats, now);
-                    activeSummary = $"{rulePrefix} → Donanım HUD";
+                    activeSummary = $"{rulePrefix} → Hardware HUD";
                     return ApplyPostProtection(hwFrame, settings, burnInGuard);
                 case GameProfileAction.AudioVisualizer:
                     var visFrame = RenderVisualizerScreen(settings.VisualizerStyle, media, now, dt);
-                    activeSummary = $"{rulePrefix} → Ses Visualizer";
+                    activeSummary = $"{rulePrefix} → Audio Visualizer";
                     return ApplyPostProtection(visFrame, settings, burnInGuard);
                 case GameProfileAction.ClockOnly:
                     var clkFrame = RenderClockScreen(settings, now);
-                    activeSummary = $"{rulePrefix} → Saat";
+                    activeSummary = $"{rulePrefix} → Clock";
                     return ApplyPostProtection(clkFrame, settings, burnInGuard);
             }
         }
@@ -128,7 +128,7 @@ public sealed class ScreenComposer
                 else if (audio.IsAudioPlaying && settings.SmartIdleFallback == OledDisplayMode.AudioVisualizer)
                 {
                     rawFrame = RenderVisualizerScreen(settings.VisualizerStyle, media, now, dt);
-                    activeSummary = "Canlı Ses Visualizer";
+                    activeSummary = "Live Audio Visualizer";
                 }
                 else
                 {
@@ -138,7 +138,7 @@ public sealed class ScreenComposer
 
             case OledDisplayMode.AudioVisualizer:
                 rawFrame = RenderVisualizerScreen(settings.VisualizerStyle, media, now, dt);
-                activeSummary = audio.IsAudioPlaying ? "Canlı Ses Visualizer (Aktif)" : "Ses Visualizer (Ses Bekleniyor)";
+                activeSummary = audio.IsAudioPlaying ? "Live Audio Visualizer (Active)" : "Audio Visualizer (Waiting for Audio)";
                 break;
 
             case OledDisplayMode.MediaOnly:
@@ -149,21 +149,21 @@ public sealed class ScreenComposer
                 }
                 else
                 {
-                    activeSummary = "Medya Yok (OLED Dinlenmede)";
+                    activeSummary = "No Media (OLED Resting)";
                     return new OledBitmap();
                 }
                 break;
 
             case OledDisplayMode.ClockAndCalendar:
                 rawFrame = RenderClockScreen(settings, now);
-                activeSummary = "Saat & Takvim";
+                activeSummary = "Clock & Calendar";
                 break;
 
             case OledDisplayMode.HardwareMonitor:
                 stats.SampleIfDue();
                 rawFrame = RenderHardwareScreen(settings, stats, now);
                 string gpuTmp = stats.GpuTempC.HasValue ? $" {stats.GpuTempC:0}°C" : "";
-                activeSummary = $"Donanım: CPU %{stats.CpuPercent:0} | GPU %{stats.GpuPercent:0}{gpuTmp}";
+                activeSummary = $"Hardware: CPU {stats.CpuPercent:0}% | GPU {stats.GpuPercent:0}%{gpuTmp}";
                 break;
 
             case OledDisplayMode.PixelStudioAndGallery:
@@ -172,7 +172,7 @@ public sealed class ScreenComposer
 
             default:
                 rawFrame = RenderClockScreen(settings, now);
-                activeSummary = "Saat";
+                activeSummary = "Clock";
                 break;
         }
 
@@ -200,18 +200,18 @@ public sealed class ScreenComposer
         {
             case OledDisplayMode.HardwareMonitor:
                 stats.SampleIfDue();
-                summary = "Akıllı Bekleme: Donanım HUD";
+                summary = "Smart Idle: Hardware HUD";
                 return RenderHardwareScreen(settings, stats, now);
 
             case OledDisplayMode.PixelStudioAndGallery:
                 return RenderGalleryOrStudio(settings, media, now, dt, out summary);
 
             case OledDisplayMode.AudioVisualizer:
-                summary = "Akıllı Bekleme: Saat (Ses Bekleniyor)";
+                summary = "Smart Idle: Clock (Waiting for Audio)";
                 return RenderClockScreen(settings, now);
 
             default:
-                summary = "Akıllı Bekleme: Saat & Takvim";
+                summary = "Smart Idle: Clock & Calendar";
                 return RenderClockScreen(settings, now);
         }
     }
@@ -275,7 +275,7 @@ public sealed class ScreenComposer
         BlitCenteredOrScrolling(canvas, titleBmp, y: 16, ref _titleScrollPx, speedPxPerSec: 23.0, dt);
 
         // Artist (clean 11px Tahoma)
-        string artist = string.IsNullOrWhiteSpace(media.Artist) ? "Çalıyor..." : media.Artist;
+        string artist = string.IsNullOrWhiteSpace(media.Artist) ? "Playing..." : media.Artist;
         var artistBmp = GetCachedText(artist, "Segoe UI", 11f, FontStyle.Regular);
         BlitCenteredOrScrolling(canvas, artistBmp, y: 33, ref _artistScrollPx, speedPxPerSec: 17.0, dt);
 
@@ -323,7 +323,7 @@ public sealed class ScreenComposer
         {
             case VisualizerStyle.SpectrumBarsPeak:
             {
-                PixelFont5x7.DrawText(canvas, "SPEKTRUM", 4, 2, scale: 1);
+                PixelFont5x7.DrawText(canvas, "SPECTRUM", 4, 2, scale: 1);
                 string clkStr = now.ToString("HH:mm:ss");
                 int clkW = PixelFont5x7.MeasureWidth(clkStr, 1);
                 PixelFont5x7.DrawText(canvas, clkStr, 124 - clkW, 2, scale: 1);
@@ -367,7 +367,7 @@ public sealed class ScreenComposer
 
             case VisualizerStyle.Oscilloscope:
             {
-                string lbl = media is { IsPlaying: true } ? media.SourceBadge : "DALGA FORMU";
+                string lbl = media is { IsPlaying: true } ? media.SourceBadge : "WAVEFORM";
                 PixelFont5x7.DrawText(canvas, lbl, 4, 2, scale: 1);
                 string clkStr = now.ToString("HH:mm:ss");
                 int clkW = PixelFont5x7.MeasureWidth(clkStr, 1);
@@ -390,7 +390,7 @@ public sealed class ScreenComposer
             {
                 string topTitle = media is { IsPlaying: true } && !string.IsNullOrWhiteSpace(media.Title)
                     ? $"{media.Title} — {media.Artist}".Trim(' ', '—')
-                    : $"SES SPEKTRUMU • {now:HH:mm}";
+                    : $"AUDIO SPECTRUM • {now:HH:mm}";
                 var titleBmp = GetCachedText(topTitle, "Segoe UI", 12.5f, FontStyle.Bold);
                 BlitCenteredOrScrolling(canvas, titleBmp, y: 1, ref _titleScrollPx, 22.0, dt);
 
@@ -464,7 +464,7 @@ public sealed class ScreenComposer
 
         if (settings.ClockShowDate)
         {
-            string dateText = now.ToString("dd MMM dddd", TrCulture).ToUpper(TrCulture);
+            string dateText = now.ToString("dd MMM dddd", UiCulture).ToUpper(UiCulture);
             var dateBmp = GetCachedText(dateText, "Segoe UI", 10.5f, FontStyle.Regular);
             canvas.Blit(dateBmp, (OledBitmap.ScreenWidth - dateBmp.Width) / 2, 43);
         }
@@ -507,7 +507,7 @@ public sealed class ScreenComposer
 
         if (settings.ClockShowDate)
         {
-            string dtStr = now.ToString("dd.MM.yyyy • ddd", TrCulture).ToUpper(TrCulture);
+            string dtStr = now.ToString("dd.MM.yyyy • ddd", UiCulture).ToUpper(UiCulture);
             var dBmp = GetCachedText(dtStr, "Consolas", 9.5f, FontStyle.Regular);
             canvas.Blit(dBmp, (128 - dBmp.Width) / 2, 43);
         }
@@ -573,7 +573,7 @@ public sealed class ScreenComposer
                 int page = (now.Second / 4) % 3;
                 if (page == 0)
                 {
-                    PixelFont5x7.DrawText(canvas, "EKRAN KARTI (GPU)", 4, 3, scale: 1);
+                    PixelFont5x7.DrawText(canvas, "GRAPHICS (GPU)", 4, 3, scale: 1);
                     string mainStr = stats.GpuTempC.HasValue
                         ? $"{stats.GpuTempC:0}°C  {stats.GpuPercent:0}%"
                         : $"GPU {stats.GpuPercent:0}%";
@@ -583,7 +583,7 @@ public sealed class ScreenComposer
                 }
                 else if (page == 1)
                 {
-                    PixelFont5x7.DrawText(canvas, "İŞLEMCİ & BELLEK", 4, 3, scale: 1);
+                    PixelFont5x7.DrawText(canvas, "CPU & MEMORY", 4, 3, scale: 1);
                     string cpuStr = $"CPU {stats.CpuPercent:0}%";
                     int w = PixelFont5x7.MeasureWidth(cpuStr, scale: 2);
                     PixelFont5x7.DrawText(canvas, cpuStr, (128 - w) / 2, 18, scale: 2);
@@ -594,12 +594,12 @@ public sealed class ScreenComposer
                 }
                 else
                 {
-                    PixelFont5x7.DrawText(canvas, "CANLI AĞ HIZI", 4, 3, scale: 1);
+                    PixelFont5x7.DrawText(canvas, "LIVE NETWORK SPEED", 4, 3, scale: 1);
                     string dlStr = $"↓{SystemStatsService.FormatSpeedShort(stats.NetDownKbps).ToUpperInvariant()}";
                     int w = PixelFont5x7.MeasureWidth(dlStr, scale: 2);
                     PixelFont5x7.DrawText(canvas, dlStr, Math.Max(2, (128 - w) / 2), 18, scale: 2);
 
-                    string ulStr = $"YÜKLEME ↑{SystemStatsService.FormatSpeedShort(stats.NetUpKbps).ToUpperInvariant()}";
+                    string ulStr = $"UPLOAD ↑{SystemStatsService.FormatSpeedShort(stats.NetUpKbps).ToUpperInvariant()}";
                     int uw = PixelFont5x7.MeasureWidth(ulStr, scale: 1);
                     PixelFont5x7.DrawText(canvas, ulStr, Math.Max(2, (128 - uw) / 2), 46, scale: 1);
                 }
@@ -656,7 +656,7 @@ public sealed class ScreenComposer
         switch (settings.ActiveGalleryKind)
         {
             case GallerySourceKind.PixelStudioProject:
-                summary = $"Piksel Stüdyosu: {StudioProject.Title} ({StudioProject.Frames.Count} kare)";
+                summary = $"Pixel Studio: {StudioProject.Title} ({StudioProject.Frames.Count} frames)";
                 return StudioProject.GetLivePlaybackFrame();
 
             case GallerySourceKind.ExternalImageOrGif:
@@ -668,10 +668,10 @@ public sealed class ScreenComposer
                     settings.ImageStretch);
                 if (loaded is not null)
                 {
-                    string fn = System.IO.Path.GetFileName(settings.CustomMediaPath) ?? "Görsel";
+                    string fn = System.IO.Path.GetFileName(settings.CustomMediaPath) ?? "Image";
                     summary = _animLoader.FrameCount > 1
-                        ? $"GIF Animasyon: {fn} ({_animLoader.FrameCount} kare)"
-                        : $"Görsel: {fn}";
+                        ? $"GIF Animation: {fn} ({_animLoader.FrameCount} frames)"
+                        : $"Image: {fn}";
                     return loaded.Clone();
                 }
                 break;
@@ -685,27 +685,27 @@ public sealed class ScreenComposer
         switch (presetId)
         {
             case "CyberHud":
-                summary = "Galeri: Siber Komuta HUD";
+                summary = "Gallery: Cyber Command HUD";
                 return RenderCyberHudClock(new AppSettings { ClockShowDate = true }, now);
 
             case "RetroCassette":
-                summary = "Galeri: Retro Kaset Çalar";
+                summary = "Gallery: Retro Cassette Deck";
                 return RenderRetroCassettePreset(media, now);
 
             case "StarWarp":
-                summary = "Galeri: Yıldız Geçidi (3B Warp)";
+                summary = "Gallery: 3D Star Warp";
                 return RenderStarWarpPreset(now, dt);
 
             case "MatrixRain":
-                summary = "Galeri: Dijital Piksel Yağmuru";
+                summary = "Gallery: Digital Pixel Rain";
                 return RenderMatrixRainPreset(now);
 
             case "MinimalZen":
-                summary = "Galeri: Minimal Gece Saati";
+                summary = "Gallery: Minimal Night Clock";
                 return RenderMinimalZenClock(now);
 
             default:
-                summary = "Galeri: Alfa Romeo 147 • Cuore Sportivo";
+                summary = "Gallery: Alfa Romeo 147 • Cuore Sportivo";
                 return RenderAlfaRomeoPreset(now);
         }
     }

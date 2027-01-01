@@ -33,26 +33,26 @@ public sealed class SystemStatsService : IDisposable
     private Thread? _bgThread;
     private int _bgStarted;
 
-    public string CpuName { get; private set; } = "İşlemci (CPU)";
+    public string CpuName { get; private set; } = "Processor (CPU)";
     public double CpuPercent { get; private set; }
     public double? CpuTempC { get; private set; }
     public double GpuPercent { get; private set; }
     public double? GpuTempC { get; private set; }
     public double GpuVramUsedGb { get; private set; }
     public double GpuVramTotalGb { get; private set; }
-    public string GpuName { get; private set; } = "Ekran Kartı";
+    public string GpuName { get; private set; } = "Graphics (GPU)";
     public double RamPercent { get; private set; }
     public double RamUsedGb { get; private set; }
     public double RamTotalGb { get; private set; }
     public double NetDownKbps { get; private set; }
     public double NetUpKbps { get; private set; }
 
-    public string CpuSourceInfo => "Windows Çekirdek API (kernel32 • GetSystemTimes)";
+    public string CpuSourceInfo => "Windows Kernel API (kernel32 • GetSystemTimes)";
     public string GpuSourceInfo => _nvmlAvailable
-        ? "NVIDIA Resmi Sürücü Sensörü (System32 • nvml.dll)"
-        : "Windows 3D GPU Engine Performans Sayacı";
-    public string RamSourceInfo => "Windows Bellek Yöneticisi (GlobalMemoryStatusEx)";
-    public string NetSourceInfo => "Windows Ağ Adaptörü (IPv4InterfaceStatistics)";
+        ? "NVIDIA Official Driver Sensor (System32 • nvml.dll)"
+        : "Windows 3D GPU Engine Performance Counter";
+    public string RamSourceInfo => "Windows Memory Manager (GlobalMemoryStatusEx)";
+    public string NetSourceInfo => "Windows Network Adapter (IPv4InterfaceStatistics)";
 
     private static string ReadCpuModelName()
     {
@@ -71,7 +71,7 @@ public sealed class SystemStatsService : IDisposable
             }
         }
         catch { }
-        return "İşlemci (CPU)";
+        return "Processor (CPU)";
     }
 
     public void StartBackgroundSampling(int initialDelayMs = 250)

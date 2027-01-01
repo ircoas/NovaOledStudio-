@@ -14,15 +14,15 @@
     <AssemblyName>NovaOledStudio</AssemblyName>
     <RootNamespace>NovaOledStudio</RootNamespace>
     <Product>Nova OLED Studio</Product>
-    <Title>Nova OLED Studio — Arctis Nova Pro OLED Kontrol ve Koruma Merkezi</Title>
-    <Description>SteelSeries Arctis Nova Pro serisi için OLED ekran özelleştirme, ses visualizer, piksel stüdyosu ve yanma koruma uygulaması.</Description>
+    <Title>Nova OLED Studio — Arctis Nova Pro OLED Control &amp; Protection Center</Title>
+    <Description>OLED screen customization, audio visualizer, pixel studio, and burn-in protection app for the SteelSeries Arctis Nova Pro series.</Description>
     <Company>Nova OLED Studio Community</Company>
     <Authors>Nova OLED Studio</Authors>
-    <Copyright>Copyright © 2026 Nova OLED Studio (Açık Kaynak Topluluk Projesi)</Copyright>
+    <Copyright>Copyright © 2026 Nova OLED Studio (Open-Source Community Project)</Copyright>
     <Version>1.0.0</Version>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.0</FileVersion>
-    <NeutralLanguage>tr-TR</NeutralLanguage>
+    <NeutralLanguage>en-US</NeutralLanguage>
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 
